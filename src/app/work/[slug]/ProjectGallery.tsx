@@ -19,35 +19,47 @@ export function viewableItems(gallery: GalleryItem[]): (LightboxItem & { thumb: 
   });
 }
 
-function Thumb({ img, className, onOpen }: { img: GalleryItem; className: string; onOpen?: () => void }) {
+function Thumb({ img, aspect, sizes, onOpen }: { img: GalleryItem; aspect: string; sizes: string; onOpen: () => void }) {
+  const fit = img.fit ?? 'cover';
   if (!img.src) {
     return (
-      <div className={className} style={{ background: img.bg }}>
-        <div className={styles.gStripe} /><div className={styles.gLabel}>{img.label}</div>
+      <div className={styles.frame} style={{ aspectRatio: aspect, background: img.bg, cursor: 'default' }}>
+        <span className={styles.placeholder}>{img.label}</span>
       </div>
     );
   }
   return (
-    <button type="button" className={`${className} ${styles.galleryButton}`} style={{ background: img.bg }}
-      onClick={onOpen} aria-label={`View larger: ${img.label}`}>
-      <Image src={img.src} alt={img.label} fill sizes="(max-width: 960px) 100vw, 50vw"
-        style={{ objectFit: img.fit ?? 'cover', objectPosition: img.fit === 'contain' ? 'center' : 'top center', transition: 'transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)' }} />
+    <button type="button" className={styles.frame} onClick={onOpen} aria-label={`View larger: ${img.label}`}
+      style={{ aspectRatio: aspect, background: fit === 'contain' ? 'var(--cp-paper)' : img.bg }}>
+      <span className={fit === 'contain' ? styles.inset : styles.fill}>
+        <Image src={img.src} alt={img.label} fill sizes={sizes}
+          style={{ objectFit: fit, objectPosition: fit === 'contain' ? 'center' : 'center top' }} />
+      </span>
     </button>
   );
 }
 
+/** Two-up grid of screens. Wide screens take the full row, as does a last odd one. */
 export default function ProjectGallery({ gallery }: { gallery: GalleryItem[] }) {
   const items = viewableItems(gallery);
   const lb = useLightbox(items);
+  const standard = gallery.filter((g) => g.size !== 'wide');
+  const lastStandard = standard[standard.length - 1];
 
   return (
     <>
-      <div className={styles.galleryGrid}>
-        {gallery.map((img, i) => (
-          <Thumb key={i} img={img} onOpen={() => lb.open(items.findIndex((it) => it.thumb === img.src))}
-            // Odd count: the first screen spans the row so the grid ends even.
-            className={`${styles.galleryImg} ${i === 0 && gallery.length % 2 === 1 ? styles.galleryImgSpan : ''}`} />
-        ))}
+      <div className="cp-g2">
+        {gallery.map((g, i) => {
+          const span = g.size === 'wide' || (g === lastStandard && standard.length % 2 === 1);
+          return (
+            <figure key={i} className={`${styles.figure} cp-reveal${span ? ' cp-span2' : ''}`}>
+              <Thumb img={g} aspect={span ? '16 / 9' : '4 / 3'}
+                sizes={span ? '(max-width: 1000px) 100vw, 1160px' : '(max-width: 640px) 100vw, 580px'}
+                onOpen={() => lb.open(items.findIndex((it) => it.thumb === g.src))} />
+              <figcaption className="cp-figcap">{g.label}</figcaption>
+            </figure>
+          );
+        })}
       </div>
       <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
     </>

@@ -1,248 +1,228 @@
-import styles from './centerpointProject.module.css';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import SiteNav from '@/components/SiteNav/SiteNav';
-import CtaBand from '@/components/CtaBand/CtaBand';
-import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import Image from 'next/image';
+import Link from 'next/link';
+import SiteShell from '@/components/SiteShell/SiteShell';
+import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
+import CtaBand from '@/components/CtaBand/CtaBand';
+import StatNum, { cap } from '@/components/StatNum/StatNum';
+import { Arrow, QuoteMark } from '@/components/Icons/Icons';
+import { pageMeta } from '@/components/seo';
 import PROJECTS from '../projects';
 import ProjectGallery from './ProjectGallery';
 import HeroImage from './HeroImage';
 import BeforeAfter from './BeforeAfter';
 import Highlights from './Highlights';
-import { Reveal, Stagger, StaggerItem } from '@/components/Reveal/Reveal';
-import type { Metadata } from 'next';
+import styles from './centerpointProject.module.css';
 
 export async function generateStaticParams() {
-  return PROJECTS.map(p => ({ slug: p.slug }));
+  return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = PROJECTS.find(p => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
-    title: `${project.title.join(' ')} — CenterPoint Digital`,
+  return pageMeta({
+    title: `${project.name} | CenterPoint Digital`,
     description: project.overview.sidebar,
-  };
+    path: `/work/${slug}`,
+  });
+}
+
+/** "8 weeks" → "An 8-week process built for". */
+function processLead(timeline?: string) {
+  if (!timeline) return 'A process built for';
+  const m = timeline.match(/^(\d+)\s+(day|week|month)s?$/i);
+  const span = m ? `${m[1]}-${m[2].toLowerCase()}` : timeline;
+  return `${/^(8|11|18)\b|^[aeiou]/i.test(span) ? 'An' : 'A'} ${span} process built for`;
+}
+
+const unquote = (q: string) => q.trim().replace(/^["“]|["”]$/g, '');
+
+function TwoCol({ id, label, sidebar, heading, body }: {
+  id: string; label: string; sidebar?: string; heading: string; body: string[];
+}) {
+  return (
+    <section aria-labelledby={id} className="cp-section">
+      <div className="cp-container cp-two cp-reveal">
+        <div>
+          <p className="cp-eyebrow">{label}</p>
+          {sidebar && <p className="cp-small" style={{ marginTop: 16, fontSize: 15 }}>{sidebar}</p>}
+        </div>
+        <div>
+          <h2 id={id} className="cp-h2 cp-h2-sm">{heading}</h2>
+          {body.map((p, i) => <p key={i} className="cp-text">{p}</p>)}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = PROJECTS.find(p => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const {
-    title, tag, client, year, timeline, services,
-    imgBg, heroImgSrc, heroImgAlt, heroPages, status, comparisons, highlights, results,
-    overview, challenge, gallery,
-    process, testimonial, nextProject,
+    name, title, tag, client, year, timeline, services, status, imgBg, imgSrc, heroImgSrc, heroImgAlt, heroPages,
+    results, overview, highlights, comparisons, gallery, challenge, process, testimonial, nextProject,
   } = project;
-  // The next card borrows the target project's card image.
-  const nextImgSrc = nextProject && PROJECTS.find(p => p.slug === nextProject.slug)?.imgSrc;
+  const heroSrc = heroImgSrc ?? imgSrc;
+  const next = nextProject && PROJECTS.find((p) => p.slug === nextProject.slug);
+  const meta = ([['Client', client], ['Year', year], ['Timeline', timeline]] as const).filter(([, v]) => v);
 
   return (
-    <div className={styles.root}>
-
-      {/* ── NAV ── */}
-      <SiteNav current="project" slug={slug} />
-
-      {/* ── BREADCRUMB ── */}
-      <div className={styles.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span className={styles.breadcrumbSep}>/</span>
-        <Link href="/work">Work</Link>
-        <span className={styles.breadcrumbSep}>/</span>
-        <span className={styles.breadcrumbCurrent}>{title[0]}</span>
-      </div>
+    <SiteShell pageKey={slug}>
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/work' }, { label: name }]} />
 
       {/* ── HERO ── */}
-      <div className={styles.projectHero}>
-        <Reveal className={styles.heroTag}>{tag}</Reveal>
-        <Reveal delay={0.15} className={styles.heroTop}>
-          <h1 className={styles.projectTitle}>
-            {title.map((line, i) => (
-              <span key={i}>
-                {i === title.length - 1 ? <em>{line}</em> : <>{line}<br /></>}
-              </span>
-            ))}
-          </h1>
-          <div className={styles.heroMeta}>
-            {([['Client', client], ['Status', status], ['Year', year], ['Timeline', timeline]] as const).filter(([, val]) => val).map(([lbl, val]) => (
-              <div key={lbl}>
-                <div className={styles.metaItemLabel}>{lbl}</div>
-                <div className={styles.metaItemVal}>{val}</div>
-              </div>
-            ))}
-            <div>
-              <div className={styles.metaItemLabel}>Services</div>
-              <div className={styles.metaTags}>
-                {services.map(s => <span key={s} className={styles.metaTag}>{s}</span>)}
-              </div>
-            </div>
+      <section aria-labelledby="case-title" className={styles.hero}>
+        <div className="cp-container">
+          <div className={styles.heroTop}>
+            <p className="cp-eyebrow">{tag}</p>
+            {status && <span className="cp-pill">{status}</span>}
           </div>
-        </Reveal>
-        <Reveal delay={0.3} className={styles.heroImage} style={{ background: imgBg }}>
-          {heroImgSrc
-            ? <HeroImage src={heroImgSrc} alt={heroImgAlt} gallery={gallery} pages={heroPages} highlights={highlights?.items} />
-            : <><div className={styles.heroStripe} /><div className={styles.heroPlaceholder}>{heroImgAlt}</div></>
-          }
-        </Reveal>
-      </div>
-
-      {/* ── RESULTS BAR ── */}
-      {results && results.length > 0 && (
-        <div className={styles.resultsBar}>
-          <Stagger className={styles.resultsInner}>
-            {results.map(r => (
-              <StaggerItem key={r.lbl} className={styles.resultCell}>
-                <div className={styles.resultNum}>{r.num}</div>
-                <div className={styles.resultLbl}>{r.lbl}</div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <div className={styles.heroRow}>
+            <h1 id="case-title" className="cp-h1 cp-h1-case">
+              {title.slice(0, -1).map((line) => <span key={line}>{line}<br /></span>)}
+              <span className={title.length > 1 ? 'cp-tail' : undefined}>{title[title.length - 1]}</span>
+            </h1>
+            <dl className={styles.meta}>
+              {meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+          <div className={styles.services}>
+            <span className={styles.label}>Services</span>
+            <ul className="cp-chips" aria-label="Services">
+              {services.map((x) => <li key={x} className="cp-chip">{x}</li>)}
+            </ul>
+          </div>
+          {heroSrc && (
+            <div className={styles.heroFrame} style={{ background: imgBg }}>
+              <HeroImage src={heroSrc} alt={heroImgAlt} gallery={gallery} pages={heroPages} highlights={highlights?.items} />
+            </div>
+          )}
         </div>
+      </section>
+
+      {/* ── RESULTS ── */}
+      {results && results.length > 0 && (
+        <section aria-label="Results" className={`cp-band ${styles.resultsBand}`}>
+          <div className="cp-container cp-stats">
+            {results.map((r) => (
+              <div key={r.lbl} className="cp-reveal">
+                <p className="cp-stat cp-stat-md"><StatNum num={r.num} /></p>
+                <p className={styles.resultLabel}>{cap(r.lbl)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* ── OVERVIEW ── */}
-      <div className={styles.contentBody}>
-        <Reveal className={styles.contentGrid}>
-          <div>
-            <div className={styles.sidebarHeading}>Overview</div>
-            <p className={styles.sidebarText}>{overview.sidebar}</p>
-          </div>
-          <div>
-            <h2 className={styles.contentH2}>{overview.heading}</h2>
-            {overview.body.map((p, i) => <p key={i} className={styles.contentP}>{p}</p>)}
-          </div>
-        </Reveal>
-      </div>
-
-      <hr className={styles.divider} />
+      <TwoCol id="ov-title" label="Overview" sidebar={overview.sidebar} heading={overview.heading} body={overview.body} />
 
       {/* ── HIGHLIGHTS ── */}
       {highlights && highlights.items.length > 0 && (
-        <>
-          <Reveal className={styles.gallerySection} style={{ paddingTop: 96 }}>
-            <div className={styles.galleryLabel}>{highlights.label}</div>
-            <h2 className={styles.contentH2} style={{ maxWidth: 760, marginBottom: 48 }}>{highlights.heading}</h2>
+        <section aria-labelledby="hl-title" className="cp-section cp-band">
+          <div className="cp-container">
+            <p className="cp-eyebrow">{highlights.label}</p>
+            <h2 id="hl-title" className="cp-h2 cp-measure" style={{ marginBottom: 56 }}>{highlights.heading}</h2>
             <Highlights highlights={highlights.items} />
-          </Reveal>
-          <hr className={styles.divider} />
-        </>
+          </div>
+        </section>
       )}
 
       {/* ── BEFORE / AFTER ── */}
       {comparisons && comparisons.length > 0 && (
-        <>
-          <Reveal className={styles.gallerySection} style={{ paddingTop: 96 }}>
-            <div className={styles.galleryLabel}>Before &amp; after</div>
+        <section aria-labelledby="ba-title" className="cp-section">
+          <div className="cp-container">
+            <p className="cp-eyebrow">Before &amp; after</p>
+            <h2 id="ba-title" className="cp-h2">What changed, <span className="cp-tail">page by page.</span></h2>
             <BeforeAfter comparisons={comparisons} />
-          </Reveal>
-          <hr className={styles.divider} />
-        </>
+          </div>
+        </section>
       )}
 
       {/* ── GALLERY ── */}
-      <Reveal className={styles.gallerySection} style={{ paddingTop: 96 }}>
-        <div className={styles.galleryLabel}>Screens</div>
-        <ProjectGallery gallery={gallery} />
-      </Reveal>
-
-      {/* ── CHALLENGE ── */}
-      {challenge && (
-        <>
-          <div className={styles.contentBody} style={{ paddingTop: 0 }}>
-            <Reveal className={styles.contentGrid}>
-              <div>
-                <div className={styles.sidebarHeading}>The challenge</div>
-                <p className={styles.sidebarText}>{challenge.sidebar}</p>
-              </div>
-              <div>
-                <h2 className={styles.contentH2}>{challenge.heading}</h2>
-                {challenge.body.map((p, i) => <p key={i} className={styles.contentP}>{p}</p>)}
-              </div>
-            </Reveal>
+      {gallery.length > 0 && (
+        <section aria-labelledby="gal-title" className="cp-section cp-band">
+          <div className="cp-container">
+            <p className="cp-eyebrow">Screens</p>
+            <h2 id="gal-title" className="cp-h2" style={{ marginBottom: 48 }}>Inside {name}.</h2>
+            <ProjectGallery gallery={gallery} />
           </div>
+        </section>
+      )}
 
-          <hr className={styles.divider} />
-        </>
+      {challenge && (
+        <TwoCol id="ch-title" label="The challenge" sidebar={challenge.sidebar} heading={challenge.heading} body={challenge.body} />
       )}
 
       {/* ── PROCESS ── */}
       {process && process.length > 0 && (
-        <div className={styles.processSection}>
-          <Reveal>
-            <div className={styles.heroTag}>How we worked</div>
-            <h2 className={styles.contentH2} style={{ maxWidth: 600 }}>
-              {timeline ? `A ${timeline} process built for speed and quality.` : 'A process built for speed and quality.'}
+        <section aria-labelledby="proc-title" className={`cp-section${challenge ? '' : ' cp-band'}`}>
+          <div className="cp-container">
+            <p className="cp-eyebrow">How we worked</p>
+            <h2 id="proc-title" className="cp-h2 cp-measure" style={{ marginBottom: 48 }}>
+              {processLead(timeline)} <span className="cp-tail">speed and quality.</span>
             </h2>
-          </Reveal>
-          <Stagger className={styles.processSteps}>
-            {process.map(step => (
-              <StaggerItem key={step.period} className={styles.processStep}>
-                <div className={styles.stepNum}>{step.period}</div>
-                <div className={styles.stepTitle}>{step.title}</div>
-                <div className={styles.stepBody}>{step.body}</div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+            <ol className="cp-g4">
+              {process.map((st) => (
+                <li key={st.title} className={`cp-step cp-reveal ${challenge ? 'cp-card' : 'cp-card-paper'}`}>
+                  <span className={`cp-pill${challenge ? ' cp-pill-paper' : ''}`}>{st.period}</span>
+                  <h3 className="cp-h3">{st.title}</h3>
+                  <p className="cp-p">{st.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       )}
 
       {/* ── TESTIMONIAL ── */}
       {testimonial && (
-        <div className={styles.testimonialSection}>
-          <Reveal className={styles.testimonialInner}>
-            <div>
-              <div className={styles.tWho}>{testimonial.name}</div>
-              <div className={styles.tRole}>{testimonial.role}</div>
-              <div className={styles.tCompany}>{testimonial.company}</div>
-              <div className={styles.tStars}>★★★★★</div>
-            </div>
-            <div className={styles.testimonialQuote}>{testimonial.quote}</div>
-          </Reveal>
-        </div>
+        <section aria-label="Client testimonial" className="cp-section cp-dark">
+          <figure className="cp-reveal" style={{ maxWidth: 900, margin: '0 auto', color: 'var(--cp-paper)' }}>
+            <QuoteMark />
+            <blockquote style={{ margin: '28px 0 0', fontSize: 'clamp(24px, 2.8vw, 34px)', lineHeight: 1.4, fontWeight: 500, letterSpacing: '-0.015em' }}>
+              {unquote(testimonial.quote)}
+            </blockquote>
+            <figcaption style={{ marginTop: 32, paddingTop: 20, borderTop: '1px solid rgba(255, 255, 255, 0.12)' }}>
+              <div style={{ fontSize: 16, lineHeight: 1.4, fontWeight: 700, color: '#fff' }}>{testimonial.name}</div>
+              <div className="cp-small" style={{ marginTop: 2 }}>{testimonial.role} · {testimonial.company}</div>
+            </figcaption>
+          </figure>
+        </section>
       )}
 
       {/* ── NEXT PROJECT ── */}
-      {nextProject && (
-        <Reveal className={styles.nextProject}>
-          <div className={styles.nextLabel}>Next project</div>
-          <Link href={`/work/${nextProject.slug}`} className={styles.nextCard}>
-            <div className={styles.nextImg} style={{ background: nextProject.imgBg }}>
-              {nextImgSrc
-                ? <Image src={nextImgSrc} alt={nextProject.title} fill sizes="(max-width: 960px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'top center' }} />
-                : <><div className={styles.nextImgStripe} /><div className={styles.nextImgLabel}>Project preview</div></>
-              }
-            </div>
-            <div className={styles.nextInfo}>
-              <div>
-                <div className={styles.nextTag}>{nextProject.tag}</div>
-                <div className={styles.nextTitle}>{nextProject.title}</div>
-                <div className={styles.nextDesc}>{nextProject.desc}</div>
+      {nextProject && next && (
+        <section aria-labelledby="next-title" className="cp-section">
+          <div className="cp-container">
+            <p className="cp-eyebrow">Next project</p>
+            <article className="cp-feature cp-card-link cp-lift cp-zoom cp-arrow cp-reveal" style={{ marginTop: 24 }}>
+              <div className="cp-feature-media" style={{ flexBasis: 520, minHeight: 340, background: next.imgBg }}>
+                {next.imgSrc && (
+                  <Image src={next.imgSrc} alt={next.imgLabel} fill sizes="(max-width: 1000px) 100vw, 640px"
+                    style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+                )}
               </div>
-              <div className={styles.nextArrow}>
-                View project
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                  <path d="M2 8h12M10 4l4 4-4 4" />
-                </svg>
+              <div className="cp-feature-body" style={{ flexBasis: 400, padding: 40 }}>
+                <p className="cp-meta">{nextProject.tag}</p>
+                <h2 id="next-title" className="cp-h3-card" style={{ marginTop: 12 }}>
+                  <Link href={`/work/${next.slug}`} className="cp-stretch">{nextProject.title.replace(/\n/g, ' ')}</Link>
+                </h2>
+                <p className="cp-p" style={{ marginTop: 12 }}>{nextProject.desc}</p>
+                <span className="cp-link" style={{ marginTop: 'auto', paddingTop: 24, minHeight: 0 }} aria-hidden="true">
+                  View project <Arrow />
+                </span>
               </div>
-            </div>
-          </Link>
-        </Reveal>
+            </article>
+          </div>
+        </section>
       )}
 
-      {/* ── CTA ── */}
-      <CtaBand
-        title={<>Want results<br />like <em>these?</em></>}
-        text="Book a free 30-minute call and let's talk about what you're building."
-      />
-
-      {/* ── FOOTER ── */}
-      <SiteFooter />
-
-    </div>
+      <CtaBand lead="Want results" tail="like these?" text="Book a free 30-minute call and let’s talk about what you’re building." />
+    </SiteShell>
   );
 }

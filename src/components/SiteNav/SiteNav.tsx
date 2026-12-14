@@ -1,39 +1,52 @@
-import Link from 'next/link';
-import MobileMenu, { type Current } from '@/components/MobileMenu/MobileMenu';
-import LogoIcon from './LogoIcon';
-import styles from './SiteNav.module.css';
+'use client';
 
-// Hash links stay plain <a> so a click on the home page just scrolls to the section.
-const LINKS: { label: string; href: string; hash?: boolean; activeFor: Current[] }[] = [
-  { label: 'Home', href: '/', activeFor: ['home'] },
-  { label: 'Services', href: '/#services', hash: true, activeFor: ['service'] },
-  { label: 'Work', href: '/work', activeFor: ['work', 'project'] },
-  { label: 'For agencies', href: '/for-agencies', activeFor: ['agencies'] },
-  { label: 'About', href: '/about', activeFor: ['about'] },
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import MobileMenu from '@/components/MobileMenu/MobileMenu';
+import { LogoMark, Phone } from '@/components/Icons/Icons';
+import { SITE } from '@/components/site';
+
+// Services lives on the home page, so it stays a plain <a>: on the home page a click just scrolls.
+export const NAV_LINKS = [
+  { label: 'Services', href: '/#services', section: '/services' },
+  { label: 'Work', href: '/work', section: '/work' },
+  { label: 'About', href: '/about', section: '/about' },
+  { label: 'For agencies', href: '/for-agencies', section: '/for-agencies' },
 ];
 
-/** Sticky top bar shared by every page; links collapse into MobileMenu at ≤960px. */
-export default function SiteNav({ current, slug }: { current: Current; slug?: string }) {
+/** aria-current for a nav link: "page" on that exact page, "true" anywhere inside its section. */
+export function currentFor(pathname: string, href: string, section: string) {
+  if (pathname === href) return 'page' as const;
+  if (pathname === section || pathname.startsWith(`${section}/`)) return 'true' as const;
+  return undefined;
+}
+
+/** Sticky top bar. The links collapse into MobileMenu at ≤900px. */
+export default function SiteNav({ bookHref }: { bookHref: string }) {
+  const pathname = usePathname() ?? '/';
+
   return (
-    <nav className={styles.nav}>
-      <Link href="/" className={styles.logo}>
-        <div className={styles.mark}><LogoIcon /></div>
-        CenterPoint<span style={{ color: 'var(--amber)' }}>.</span>
-      </Link>
-      <ul className={styles.links}>
-        {LINKS.map(({ label, href, hash, activeFor }) => {
-          const className = activeFor.includes(current) ? styles.active : undefined;
-          return (
-            <li key={href}>
-              {hash
-                ? <a href={href} className={className}>{label}</a>
-                : <Link href={href} className={className}>{label}</Link>}
-            </li>
-          );
-        })}
-      </ul>
-      <a href="/#consult" className={styles.cta}>Free Consultation</a>
-      <MobileMenu current={current} slug={slug} />
-    </nav>
+    <header className="cp-header">
+      <div className="cp-header-inner">
+        <Link href="/" className="cp-logo" aria-label="CenterPoint Digital home">
+          <LogoMark />
+          <span className="cp-wordmark" aria-hidden="true">CenterPoint <span>Digital</span></span>
+        </Link>
+        <nav aria-label="Main" className="cp-navlinks">
+          {NAV_LINKS.map(({ label, href, section }) => {
+            const current = currentFor(pathname, href, section);
+            const inner = <span className={`cp-ul${current ? ' cp-ul-on' : ''}`}>{label}</span>;
+            return href.includes('#')
+              ? <a key={href} href={href} aria-current={current}>{inner}</a>
+              : <Link key={href} href={href} aria-current={current}>{inner}</Link>;
+          })}
+        </nav>
+        <a href={SITE.tel} className="cp-navphone"><Phone />{SITE.phone}</a>
+        {bookHref.startsWith('#')
+          ? <a href={bookHref} className="cp-btn cp-btn-sm cp-navcta cp-lift">Book a free call</a>
+          : <Link href={bookHref} className="cp-btn cp-btn-sm cp-navcta cp-lift">Book a free call</Link>}
+        <MobileMenu bookHref={bookHref} />
+      </div>
+    </header>
   );
 }

@@ -1,13 +1,15 @@
-/* Only what the shared project/service page styles don't already cover. */
-.cardDetail {
-  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
-  font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--amber);
-}
-.terms { gap: 16px; margin-top: 8px; }
-.terms li { font-size: 17px; line-height: 1.6; }
+/* For agencies pieces. Shared tokens and classes come from styles/cp.css. */
 
-/* Agency logo strip */
-.logosSection { max-width: 1400px; margin: 0 auto; padding: 72px 48px; }
-@media (max-width: 960px) {
-  .logosSection { padding: 56px 24px; }
-}
+.hero { padding: 48px 24px 104px; }
+.heroRow { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
+.heroRow > p { flex: 1 1 520px; max-width: 620px; margin: 0; }
+
+.logos { padding: 56px 24px; }
+
+.offer { display: flex; flex-direction: column; padding: 32px; }
+.offer h3 { margin-top: 32px; }
+.detail { margin: auto 0 0; padding-top: 24px; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--cp-ink); }
+
+.terms { display: flex; flex-wrap: wrap; gap: 32px 80px; }
+.terms > div { flex: 0 1 380px; }
+.terms > ul { flex: 1 1 560px; }

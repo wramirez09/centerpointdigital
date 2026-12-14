@@ -1,0 +1,39 @@
+/* Work index pieces. Shared tokens and classes come from styles/cp.css. */
+
+.hero { padding: 72px 24px 56px; }
+.heroRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
+.heroRow > div { flex: 1 1 640px; }
+.heroRow > p { flex: 0 1 420px; margin: 0; }
+
+.featured { padding: 0 24px 104px; }
+.featuredCard { margin-top: 20px; box-shadow: var(--cp-shadow); }
+.featuredCard .media { min-height: 480px; }
+.meta { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 16px 32px; }
+.meta dt {
+  font-size: 12px; line-height: 1.6; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-muted);
+}
+.meta dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--cp-ink); }
+.results { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--cp-line); display: flex; flex-wrap: wrap; gap: 20px 24px; }
+.results > div { flex: 1 1 120px; }
+.results b { display: block; font-size: 36px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.results div > span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--cp-muted); }
+.cardLink { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 28px; font-size: 15px; font-weight: 600; }
+
+.divider { margin: 56px 0 24px; display: flex; align-items: center; gap: 16px; }
+.divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--cp-line); }
+
+/* Earlier agency work: dark masonry tiles that open each project's images in the lightbox. */
+.tile {
+  display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; cursor: zoom-in;
+  background: var(--cp-panel); border: 1px solid var(--cp-panel-line); border-radius: 16px;
+  color: #fff; font: inherit;
+}
+.tile img { display: block; width: 100%; height: auto; }
+.tileImg { display: block; overflow: hidden; }
+.cap { padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.5; }
+.cap span:first-child { color: var(--cp-paper); font-weight: 600; }
+.cap span:last-child { color: var(--cp-dark-faint); font-variant-numeric: tabular-nums; }
+.tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Small units need the darker gray to keep 4.5:1 contrast. */
+.results b :global(.cp-unit) { color: var(--cp-muted); }

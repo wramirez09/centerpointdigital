@@ -1,0 +1,26 @@
+/* Service page pieces. Shared tokens and classes come from styles/cp.css. */
+
+.hero { padding: 48px 24px 104px; }
+.heroRow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
+.heroRow > div { flex: 1 1 600px; }
+.ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.aside {
+  flex: 0 1 400px; padding: 32px;
+  background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 22px; box-shadow: var(--cp-shadow);
+}
+.asideBlock { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--cp-line); }
+
+.offer { padding: 28px; }
+.offer h3 { margin-top: 24px; }
+
+.faq { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 80px; }
+.faq > div { flex: 0 1 380px; }
+.faqList { flex: 1 1 560px; margin: 0; border-bottom: 1px solid var(--cp-line); }
+.faqItem { padding: 24px 0; border-top: 1px solid var(--cp-line); }
+.faqItem dt { font-size: 19px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; color: var(--cp-ink); }
+.faqItem dd { margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: var(--cp-body); }
+
+.other { display: flex; flex-direction: column; height: 100%; padding: 24px; color: var(--cp-ink); text-decoration: none; }
+.other b { margin-top: 8px; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.other .sub { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--cp-body); }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 600; }

@@ -1,0 +1,21 @@
+/* Contact page pieces. Shared tokens and classes come from styles/cp.css. */
+
+.main { padding: 48px 24px 104px; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
+.intro { flex: 1 1 440px; }
+.intro h1 { font-size: clamp(44px, 5.6vw, 72px); }
+.next { margin: 12px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--cp-line); }
+.next li { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--cp-line); }
+.n {
+  flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--cp-ink); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+}
+.next b { display: block; font-size: 17px; line-height: 1.5; color: var(--cp-ink); }
+.next p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--cp-body); }
+.alts { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.phone { display: inline-block; margin-top: 2px; font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--cp-ink); text-decoration: none; }
+.formCard { flex: 1 1 520px; padding: 40px; }
+@media (max-width: 640px) {
+  .formCard { padding: 28px 20px; }
+}
+.logos { padding: 56px 24px; }

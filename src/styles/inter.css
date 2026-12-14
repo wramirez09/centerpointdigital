@@ -1,0 +1,3 @@
+/* Inter for the template pages under app/(pages). Loaded by that group's layout only, so the
+   CenterPoint pages don't wait on a render-blocking font stylesheet. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
