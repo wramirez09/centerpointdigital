@@ -19,28 +19,28 @@ export default function BeforeAfter({ comparisons }: { comparisons: Comparison[]
 
   return (
     <>
-      <div className={styles.compareList}>
-        {comparisons.map((c, i) => (
-          <div key={c.label}>
-            <div className={styles.compareTitle}>{c.label}</div>
-            <div className={styles.compareRow}>
-              {([['Before', c.before, c.beforeNote, 2 * i], ['After', c.after, c.afterNote, 2 * i + 1]] as const).map(
-                ([kind, img, note, idx]) => (
-                  <figure key={kind} className={styles.compareFigure}>
-                    <button type="button" className={styles.compareImg} onClick={() => lb.open(idx)}
-                      aria-label={`View full page: ${kind.toLowerCase()}, ${c.label}`}>
-                      <Image src={img.src} alt={`${kind}: ${c.label}`} fill sizes="(max-width: 960px) 100vw, 50vw"
+      {comparisons.map((c, i) => (
+        <div key={c.label} className={`${styles.compare} cp-reveal`}>
+          <h3 className="cp-h3-lg">{c.label}</h3>
+          <div className="cp-g2">
+            {([['Before', c.before, c.beforeNote, 2 * i], ['After', c.after, c.afterNote, 2 * i + 1]] as const).map(
+              ([kind, img, note, idx]) => (
+                <figure key={kind} className={styles.figure}>
+                  <div className={styles.compareBadge}><span className="cp-badge">{kind}</span></div>
+                  <button type="button" className={styles.frame} style={{ aspectRatio: '1 / 1', background: '#fff' }}
+                    onClick={() => lb.open(idx)} aria-label={`View full page: ${kind.toLowerCase()}, ${c.label}`}>
+                    <span className={styles.fill}>
+                      <Image src={img.src} alt={`${kind}: ${c.label}`} fill sizes="(max-width: 640px) 100vw, 580px"
                         style={{ objectFit: 'cover', objectPosition: 'top center' }} />
-                      <span className={`${styles.compareBadge} ${kind === 'After' ? styles.compareBadgeAfter : ''}`}>{kind}</span>
-                    </button>
-                    {note && <figcaption className={styles.compareNote}>{note}</figcaption>}
-                  </figure>
-                ),
-              )}
-            </div>
+                    </span>
+                  </button>
+                  {note && <figcaption className={styles.compareNote}>{note}</figcaption>}
+                </figure>
+              ),
+            )}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
       <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
     </>
   );

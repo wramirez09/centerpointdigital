@@ -1,0 +1,31 @@
+/* About page pieces. Shared tokens and classes come from styles/cp.css. */
+
+.hero { padding: 48px 24px 104px; }
+.heroRow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px; }
+.heroRow > div:first-child { flex: 1 1 640px; }
+.heroRow > div:last-child { flex: 0 1 440px; }
+.facts {
+  margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-size: 15px; line-height: 1.6; color: var(--cp-body);
+}
+.facts strong { color: var(--cp-ink); }
+.dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--cp-signal); }
+
+.story { display: flex; flex-wrap: wrap; gap: 32px 80px; }
+.story > div:first-child { flex: 0 1 380px; }
+.storyText { flex: 1 1 560px; columns: 2 280px; column-gap: 40px; }
+.storyText p { margin: 0 0 20px; font-size: 17px; line-height: 1.7; color: var(--cp-body); }
+.storyText .pull {
+  break-inside: avoid; font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--cp-ink);
+}
+
+.numbers { padding: 88px 24px; }
+
+.value { padding: 32px; }
+.value h3 { margin-top: 32px; color: #fff; }
+.value p { margin-top: 10px; line-height: 1.65; }
+
+.logos { padding: 56px 24px; }
+
+.stepHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.step h3 { margin-top: 20px; }

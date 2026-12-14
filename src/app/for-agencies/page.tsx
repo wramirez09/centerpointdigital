@@ -1,19 +1,17 @@
-import projectStyles from '../work/[slug]/centerpointProject.module.css';
-import serviceStyles from '../services/[slug]/centerpointService.module.css';
-import styles from './forAgencies.module.css';
 import Link from 'next/link';
-import SiteNav from '@/components/SiteNav/SiteNav';
+import SiteShell from '@/components/SiteShell/SiteShell';
+import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import SiteFooter from '@/components/SiteFooter/SiteFooter';
 import AgencyLogos from '@/components/AgencyLogos/AgencyLogos';
-import { Reveal, Stagger, StaggerItem } from '@/components/Reveal/Reveal';
-import type { Metadata } from 'next';
+import { Arrow, Check } from '@/components/Icons/Icons';
+import { pageMeta } from '@/components/seo';
+import s from './forAgencies.module.css';
 
-export const metadata: Metadata = {
-  title: 'White-Label Development for Agencies | Center Point Digital',
-  description:
-    'White-label AI features, front-end overflow, and project rescue for agencies. Fixed fees, NDA-first, built in React and TypeScript.',
-};
+export const metadata = pageMeta({
+  title: 'White-Label Development for Agencies | CenterPoint Digital',
+  description: 'White-label AI features, front-end overflow, and project rescue for agencies. Fixed fees, NDA-first, built in React and TypeScript.',
+  path: '/for-agencies',
+});
 
 const OFFERS = [
   {
@@ -41,90 +39,66 @@ const TERMS = [
 ];
 
 export default function ForAgenciesPage() {
-  const s = { ...projectStyles, ...serviceStyles, ...styles };
-
   return (
-    <div className={s.root}>
+    <SiteShell>
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'For agencies' }]} />
 
-      {/* ── NAV ── */}
-      <SiteNav current="agencies" />
-
-      {/* ── BREADCRUMB ── */}
-      <div className={s.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span className={s.breadcrumbSep}>/</span>
-        <span className={s.breadcrumbCurrent}>For agencies</span>
-      </div>
-
-      {/* ── HERO ── */}
-      <div className={s.serviceHero}>
-        <Reveal className={s.heroTag}>For agencies · White-label development</Reveal>
-        <Reveal delay={0.15}>
-          <h1 className={s.projectTitle}>
-            Your clients want AI.<br />
-            <em>We build it under your name.</em>
+      <section aria-labelledby="ag-title" className={s.hero}>
+        <div className="cp-container">
+          <p className="cp-eyebrow">For agencies · White-label development</p>
+          <h1 id="ag-title" className="cp-h1" style={{ maxWidth: 980 }}>
+            Your clients want AI. <span className="cp-tail">We build it under your name.</span>
           </h1>
-          <p className={s.heroIntro}>
-            Center Point Digital is the white-label development partner for agencies: AI features, extra
-            front-end capacity, and rescue for projects in trouble. Your brand, your client, our engineering.
-          </p>
-          <div className={s.heroCtas}>
-            <a href="/#consult" className={s.btnAmber}>Book a 20-minute partner call →</a>
+          <div className={s.heroRow}>
+            <p className="cp-lead">
+              CenterPoint is the white-label development partner for agencies: AI features, extra front-end capacity,
+              and rescue for projects in trouble. Your brand, your client, our engineering.
+            </p>
+            <Link href="/contact" className="cp-btn cp-lift cp-arrow">Book a 20-minute partner call <Arrow /></Link>
           </div>
-        </Reveal>
-      </div>
-
-      {/* ── AGENCY LOGOS ── */}
-      <div className={s.logosSection}>
-        <Reveal className={s.heroTag}>Agencies we've worked with</Reveal>
-        <AgencyLogos />
-      </div>
-
-      {/* ── THREE WAYS ── */}
-      <div className={s.offeringsSection}>
-        <div className={s.offeringsInner}>
-          <Reveal>
-            <div className={s.heroTag}>Services</div>
-            <h2 className={s.contentH2} style={{ maxWidth: 640 }}>Three ways we work with agencies</h2>
-          </Reveal>
-          <Stagger className={s.offeringsGrid}>
-            {OFFERS.map((o, i) => (
-              <StaggerItem key={o.title} className={s.offering}>
-                <div className={s.stepNum}>{String(i + 1).padStart(2, '0')}</div>
-                <div className={s.stepTitle}>{o.title}</div>
-                <div className={s.stepBody}>{o.body}</div>
-                <div className={s.cardDetail}>{o.detail}</div>
-              </StaggerItem>
-            ))}
-          </Stagger>
         </div>
-      </div>
+      </section>
 
-      {/* ── HOW PARTNERING WORKS ── */}
-      <div className={s.contentBody}>
-        <Reveal className={s.contentGrid} style={{ marginBottom: 0 }}>
-          <div>
-            <div className={s.sidebarHeading}>Terms</div>
+      <section aria-labelledby="logos-title" className={`cp-band ${s.logos}`}>
+        <div className="cp-container">
+          <h2 id="logos-title" className="cp-eyebrow">Agencies we’ve worked with</h2>
+          <AgencyLogos />
+        </div>
+      </section>
+
+      <section aria-labelledby="ways-title" className="cp-section">
+        <div className="cp-container">
+          <p className="cp-eyebrow">Services</p>
+          <h2 id="ways-title" className="cp-h2 cp-measure" style={{ marginBottom: 48 }}>
+            Three ways we work <span className="cp-tail">with agencies.</span>
+          </h2>
+          <div className="cp-g3">
+            {OFFERS.map((o, i) => (
+              <article key={o.title} className={`cp-card cp-reveal ${s.offer}`}>
+                <span className="cp-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="cp-h3-lg">{o.title}</h3>
+                <p className="cp-p" style={{ marginTop: 10 }}>{o.body}</p>
+                <p className={s.detail}>{o.detail}</p>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="terms-title" className="cp-section cp-band">
+        <div className={`cp-container cp-reveal ${s.terms}`}>
           <div>
-            <h2 className={s.contentH2}>How partnering works</h2>
-            <ul className={`${s.bestFor} ${s.terms}`}>
-              {TERMS.map(t => <li key={t}>{t}</li>)}
-            </ul>
+            <p className="cp-eyebrow">Terms</p>
+            <h2 id="terms-title" className="cp-h2">How partnering works</h2>
           </div>
-        </Reveal>
-      </div>
+          <ul className="cp-checks cp-checks-ink cp-checks-lg">
+            {TERMS.map((t) => <li key={t}><Check />{t}</li>)}
+          </ul>
+        </div>
+      </section>
 
-      {/* ── CTA ── */}
-      <CtaBand
-        title={<>Have a project that<br /><em>needs hands now?</em></>}
-        text="Tell us what’s on your plate. We’ll reply within one business day with a scope and a fixed price."
-        buttonLabel="Book a partner call →"
-      />
-
-      {/* ── FOOTER ── */}
-      <SiteFooter />
-
-    </div>
+      <CtaBand lead="Have a project that" tail="needs hands now?" label="Book a partner call"
+        text="Tell us what’s on your plate. We’ll reply within one business day with a scope and a fixed price." />
+    </SiteShell>
   );
 }

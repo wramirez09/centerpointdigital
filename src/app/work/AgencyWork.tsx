@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Reveal } from '@/components/Reveal/Reveal';
 import Lightbox, { useLightbox, type LightboxItem } from './[slug]/Lightbox';
 import { AGENCY_WORK, type AgencyWork as Work } from './agencyWork';
-import styles from './centerpointWork.module.css';
+import styles from './work.module.css';
 
 /** Cover first, then the project's own images. */
 const itemsFor = (w: Work): LightboxItem[] => [
@@ -19,28 +18,21 @@ export default function AgencyWork() {
   const { index, open, close, step } = useLightbox(items);
 
   return (
-    <section className={styles.agencySection} aria-labelledby="agency-heading">
-      <Reveal as="h2" id="agency-heading" className={styles.gridHeading}>
-        Previous agency work
-      </Reveal>
-
-      <div className={styles.agencyMasonry}>
+    <>
+      <div className="cp-masonry">
         {AGENCY_WORK.map((w) => (
-          <button key={w.slug} type="button" className={styles.agencyTile}
+          <button key={w.slug} type="button" className={`cp-zoom cp-lift ${styles.tile}`}
             onClick={() => { setItems(itemsFor(w)); open(0); }}
             aria-label={`View ${w.name} (${w.year})`}>
-            <Image src={w.src} alt={w.name} width={w.width} height={w.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
-              style={{ width: '100%', height: 'auto', display: 'block' }} />
-            <span className={styles.agencyOverlay}>
-              <span className={styles.hoverName}>{w.name}</span>
-              <span className={styles.agencyYear}>{w.year}</span>
+            <span className={styles.tileImg}>
+              <Image src={w.src} alt="" width={w.width} height={w.height}
+                sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" />
             </span>
+            <span className={styles.cap}><span>{w.name}</span><span>{w.year}</span></span>
           </button>
         ))}
       </div>
-
       <Lightbox items={items} index={index} onClose={close} onStep={step} />
-    </section>
+    </>
   );
 }

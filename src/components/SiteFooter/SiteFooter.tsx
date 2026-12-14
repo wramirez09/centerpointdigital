@@ -1,19 +1,51 @@
 import Link from 'next/link';
-import styles from './SiteFooter.module.css';
+import SERVICES from '@/app/services/services';
+import { LogoMark } from '@/components/Icons/Icons';
+import { SITE } from '@/components/site';
 
-/** Slim footer for subpages (the home page has its own full footer). */
+const COMPANY = [
+  { label: 'About us', href: '/about' },
+  { label: 'Our work', href: '/work' },
+  { label: 'For agencies', href: '/for-agencies' },
+  { label: 'Contact', href: '/contact' },
+];
+
 export default function SiteFooter() {
   return (
-    <footer className={styles.footer}>
-      <span>© {new Date().getFullYear()} CenterPoint Digital. All rights reserved.</span>
-      <div className={styles.links}>
-        <Link href="/">Home</Link>
-        <Link href="/work">Work</Link>
-        <Link href="/for-agencies">For agencies</Link>
-        <Link href="/about">About</Link>
-        <a href="/#consult">Contact</a>
-        <a href="tel:+17737800098">(773) 780-0098</a>
+    <footer className="cp-footer">
+      <div className="cp-container">
+        <div className="cp-footer-cols">
+          <div className="cp-footer-brand">
+            <Link href="/" className="cp-logo" aria-label="CenterPoint Digital home">
+              <LogoMark />
+              <span className="cp-wordmark" aria-hidden="true">CenterPoint <span>Digital</span></span>
+            </Link>
+            <p>A digital agency helping small businesses and startups build products they’re proud of. Based in Chicago, working remote-first.</p>
+            <a href={SITE.tel} className="cp-footer-phone">{SITE.phone}</a>
+          </div>
+          <nav aria-labelledby="footer-services" className="cp-footer-col">
+            <p id="footer-services" className="cp-eyebrow">Services</p>
+            <ul>
+              {SERVICES.map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}`}><span className="cp-ul">{s.name}</span></Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-company" className="cp-footer-col">
+            <p id="footer-company" className="cp-eyebrow">Company</p>
+            <ul>
+              {COMPANY.map((c) => (
+                <li key={c.href}><Link href={c.href}><span className="cp-ul">{c.label}</span></Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="cp-footer-bottom">
+          <span>© {new Date().getFullYear()} CenterPoint Digital. All rights reserved.</span>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
+      <div className="cp-mspace" aria-hidden="true" />
     </footer>
   );
 }

@@ -1,230 +1,189 @@
-import projectStyles from '../../work/[slug]/centerpointProject.module.css';
-import styles from './centerpointService.module.css';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-import SiteNav from '@/components/SiteNav/SiteNav';
+import SiteShell from '@/components/SiteShell/SiteShell';
+import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import SiteFooter from '@/components/SiteFooter/SiteFooter';
-import { Reveal, Stagger, StaggerItem } from '@/components/Reveal/Reveal';
+import ProjectCard from '@/components/ProjectCard/ProjectCard';
+import { Arrow, Check } from '@/components/Icons/Icons';
+import { pageMeta } from '@/components/seo';
 import SERVICES from '../services';
 import PROJECTS from '../../work/projects';
-import type { Metadata } from 'next';
+import s from './service.module.css';
 
 export async function generateStaticParams() {
-  return SERVICES.map(s => ({ slug: s.slug }));
+  return SERVICES.map((x) => ({ slug: x.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = SERVICES.find(s => s.slug === slug);
+  const service = SERVICES.find((x) => x.slug === slug);
   if (!service) return {};
-  return {
-    title: `${service.name} — CenterPoint Digital`,
+  return pageMeta({
+    title: `${service.name} | CenterPoint Digital`,
     description: service.intro,
-  };
-}
-
-function ArrowRight() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
-      stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <path d="M2 7h10M8 3l4 4-4 4" />
-    </svg>
-  );
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = SERVICES.find(s => s.slug === slug);
+  const service = SERVICES.find((x) => x.slug === slug);
   if (!service) notFound();
 
   const { num, name, title, intro, bestFor, overview, offerings, process, stack, workSlugs, faqs } = service;
-  const work = workSlugs.map(slug => PROJECTS.find(p => p.slug === slug)).filter(p => p !== undefined);
-  const others = SERVICES.filter(s => s.slug !== service.slug);
-  // Merged so the shared project-page classes and this page's own classes read the same.
-  const s = { ...projectStyles, ...styles };
+  const work = workSlugs.map((w) => PROJECTS.find((p) => p.slug === w)).filter((p) => p !== undefined);
+  const others = SERVICES.filter((x) => x.slug !== slug);
 
   return (
-    <div className={s.root}>
-
-      {/* ── NAV ── */}
-      <SiteNav current="service" slug={slug} />
-
-      {/* ── BREADCRUMB ── */}
-      <div className={s.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span className={s.breadcrumbSep}>/</span>
-        <a href="/#services">Services</a>
-        <span className={s.breadcrumbSep}>/</span>
-        <span className={s.breadcrumbCurrent}>{name}</span>
-      </div>
+    <SiteShell pageKey={slug}>
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/#services' }, { label: name }]} />
 
       {/* ── HERO ── */}
-      <div className={s.serviceHero}>
-        <Reveal className={s.heroTag}>Service {num} · {name}</Reveal>
-        <div className={`${s.heroTop} ${s.serviceHeroTop}`}>
-          <Reveal delay={0.15}>
-            <h1 className={s.projectTitle}>
-              {title.map((line, i) => (
-                <span key={i}>
-                  {i === title.length - 1 ? <em>{line}</em> : <>{line}<br /></>}
-                </span>
-              ))}
+      <section aria-labelledby="svc-title" className={s.hero}>
+        <div className={`cp-container ${s.heroRow}`}>
+          <div>
+            <p className="cp-eyebrow">Service {num} · {name}</p>
+            <h1 id="svc-title" className="cp-h1">
+              {title.slice(0, -1).map((line) => <span key={line}>{line}<br /></span>)}
+              <span className="cp-tail">{title[title.length - 1]}</span>
             </h1>
-            <p className={s.heroIntro}>{intro}</p>
-            <div className={s.heroCtas}>
-              <a href="/#consult" className={s.btnAmber}>Book a free call →</a>
-              {work.length > 0 && (
-                <a href="#work" className={s.btnOutline}>See the work <ArrowRight /></a>
-              )}
+            <p className="cp-lead" style={{ maxWidth: 560 }}>{intro}</p>
+            <div className={s.ctas}>
+              <Link href="/contact" className="cp-btn cp-lift cp-arrow">Book a free call <Arrow /></Link>
+              {work.length > 0
+                ? <a href="#work" className="cp-btn-secondary cp-lift">See the work</a>
+                : <Link href="/work" className="cp-btn-secondary cp-lift">See the work</Link>}
             </div>
-          </Reveal>
-          <Reveal delay={0.3} className={`${s.heroMeta} ${s.serviceHeroMeta}`}>
-            <div>
-              <div className={s.metaItemLabel}>Best for</div>
-              <ul className={s.bestFor}>
-                {bestFor.map(b => <li key={b}>{b}</li>)}
+          </div>
+          <aside aria-label="Who it’s for" className={s.aside}>
+            <p className="cp-eyebrow">Best for</p>
+            <ul className="cp-checks cp-checks-ink" style={{ marginTop: 16 }}>
+              {bestFor.map((b) => <li key={b}><Check />{b}</li>)}
+            </ul>
+            <div className={s.asideBlock}>
+              <p className="cp-eyebrow">Tools &amp; stack</p>
+              <ul className="cp-chips cp-chips-paper" style={{ marginTop: 12 }}>
+                {stack.map((t) => <li key={t} className="cp-chip">{t}</li>)}
               </ul>
             </div>
-            <div>
-              <div className={s.metaItemLabel}>Tools &amp; stack</div>
-              <div className={s.metaTags}>
-                {stack.map(t => <span key={t} className={s.metaTag}>{t}</span>)}
-              </div>
-            </div>
-          </Reveal>
+          </aside>
         </div>
-      </div>
+      </section>
 
       {/* ── OVERVIEW ── */}
-      <div className={s.contentBody}>
-        <Reveal className={s.contentGrid} style={{ marginBottom: 0 }}>
+      <section aria-labelledby="ov-title" className="cp-section cp-band">
+        <div className="cp-container cp-two cp-reveal">
           <div>
-            <div className={s.sidebarHeading}>Overview</div>
-            <p className={s.sidebarText}>{overview.sidebar}</p>
+            <p className="cp-eyebrow">Overview</p>
+            {overview.sidebar && <p className="cp-small" style={{ marginTop: 16, fontSize: 15 }}>{overview.sidebar}</p>}
           </div>
           <div>
-            <h2 className={s.contentH2}>{overview.heading}</h2>
-            {overview.body.map((p, i) => <p key={i} className={s.contentP}>{p}</p>)}
+            <h2 id="ov-title" className="cp-h2 cp-h2-sm">{overview.heading}</h2>
+            {overview.body.map((p, i) => <p key={i} className="cp-text">{p}</p>)}
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </section>
 
       {/* ── WHAT'S INCLUDED ── */}
-      <div className={s.offeringsSection}>
-        <div className={s.offeringsInner}>
-          <Reveal>
-            <div className={s.heroTag}>What&apos;s included</div>
-            <h2 className={s.contentH2} style={{ maxWidth: 640 }}>Everything you need, handled by one team.</h2>
-          </Reveal>
-          <Stagger className={s.offeringsGrid}>
+      <section aria-labelledby="inc-title" className="cp-section">
+        <div className="cp-container">
+          <p className="cp-eyebrow">What’s included</p>
+          <h2 id="inc-title" className="cp-h2 cp-measure" style={{ marginBottom: 48 }}>
+            Everything you need, <span className="cp-tail">handled by one team.</span>
+          </h2>
+          <div className="cp-g3">
             {offerings.map((o, i) => (
-              <StaggerItem key={o.title} className={s.offering}>
-                <div className={s.stepNum}>{String(i + 1).padStart(2, '0')}</div>
-                <div className={s.stepTitle}>{o.title}</div>
-                <div className={s.stepBody}>{o.body}</div>
-              </StaggerItem>
+              <article key={o.title} className={`cp-card cp-reveal ${s.offer}`}>
+                <span className="cp-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="cp-h3">{o.title}</h3>
+                <p className="cp-p">{o.body}</p>
+              </article>
             ))}
-          </Stagger>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* ── PROCESS ── */}
-      <div className={s.processSection}>
-        <Reveal>
-          <div className={s.heroTag}>How it works</div>
-          <h2 className={s.contentH2} style={{ maxWidth: 600 }}>A clear process, from first call to launch.</h2>
-        </Reveal>
-        <Stagger className={s.processSteps}>
-          {process.map(step => (
-            <StaggerItem key={step.title} className={s.processStep}>
-              <div className={s.stepNum}>{step.period}</div>
-              <div className={s.stepTitle}>{step.title}</div>
-              <div className={s.stepBody}>{step.body}</div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+      {/* ── HOW IT WORKS ── */}
+      <section aria-labelledby="how-title" className="cp-section cp-band">
+        <div className="cp-container">
+          <p className="cp-eyebrow">How it works</p>
+          <h2 id="how-title" className="cp-h2 cp-measure" style={{ marginBottom: 48 }}>
+            A clear process, <span className="cp-tail">from first call to launch.</span>
+          </h2>
+          <ol className="cp-g4">
+            {process.map((st) => (
+              <li key={st.title} className="cp-card-paper cp-step cp-reveal">
+                <span className="cp-pill">{st.period}</span>
+                <h3 className="cp-h3">{st.title}</h3>
+                <p className="cp-p">{st.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* ── RELATED WORK ── */}
       {work.length > 0 && (
-        <>
-          <hr className={s.divider} />
-          <div className={s.processSection} id="work">
-            <Reveal>
-              <div className={s.heroTag}>Related work</div>
-              <h2 className={s.contentH2} style={{ maxWidth: 600 }}>
-                {name} we&apos;ve shipped.
-              </h2>
-            </Reveal>
-            <Stagger className={s.workGrid}>
-              {work.map(p => (
-                <StaggerItem as="link" key={p.slug} href={`/work/${p.slug}`} className={s.workCard}>
-                  <div className={s.workImg} style={{ background: p.imgBg }}>
-                    {p.imgSrc
-                      ? <Image src={p.imgSrc} alt={p.name} fill sizes="(max-width: 960px) 100vw, 33vw"
-                          style={{ objectFit: p.imgObjectFit ?? 'cover', objectPosition: 'top center' }} />
-                      : <><div className={s.nextImgStripe} /><div className={s.nextImgLabel}>{p.imgLabel}</div></>
-                    }
-                    {p.comingSoon && <span className={s.workBadge}>Coming soon</span>}
-                  </div>
-                  <div className={s.workInfo}>
-                    <div className={s.nextTag}>{p.tag}</div>
-                    <div className={s.workTitle}>{p.name}</div>
-                    <div className={s.workDesc}>{p.desc}</div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
+        <section id="work" aria-labelledby="rel-title" className="cp-section">
+          <div className="cp-container">
+            <p className="cp-eyebrow">Related work</p>
+            <h2 id="rel-title" className="cp-h2" style={{ marginBottom: 48 }}>{name} we’ve shipped.</h2>
+            <div className="cp-bento">
+              {work.map((p, i) => {
+                // One project takes the row; with three, the third does.
+                const full = work.length === 1 || (work.length === 3 && i === 2);
+                return full
+                  ? <ProjectCard key={p.slug} project={p} className="cp-w-12" aspect="21 / 9" showLists={false}
+                      useWide={work.length === 1} sizes="(max-width: 1000px) 100vw, 1160px" />
+                  : <ProjectCard key={p.slug} project={p} showLists={false} />;
+              })}
+            </div>
           </div>
-        </>
+        </section>
       )}
 
       {/* ── FAQ ── */}
-      <div className={s.testimonialSection}>
-        <Reveal className={s.testimonialInner}>
-          <div>
-            <div className={s.sidebarHeading}>FAQ</div>
-            <h2 className={s.contentH2}>Common questions.</h2>
+      <section aria-labelledby="faq-title" className="cp-section cp-band">
+        <div className={`cp-container ${s.faq}`}>
+          <div className="cp-sticky">
+            <p className="cp-eyebrow">FAQ</p>
+            <h2 id="faq-title" className="cp-h2">Common questions.</h2>
+            <p className="cp-text">Still deciding? A free 30-minute call is the fastest way to get a straight answer.</p>
+            <div style={{ marginTop: 24 }}>
+              <Link href="/contact" className="cp-btn cp-lift cp-arrow">Book a free call <Arrow /></Link>
+            </div>
           </div>
-          <div className={s.faqList}>
-            {faqs.map(f => (
-              <details key={f.q} className={s.faq}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
+          <dl className={s.faqList}>
+            {faqs.map((f) => (
+              <div key={f.q} className={`cp-reveal ${s.faqItem}`}>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
             ))}
-          </div>
-        </Reveal>
-      </div>
+          </dl>
+        </div>
+      </section>
 
       {/* ── OTHER SERVICES ── */}
-      <div className={s.processSection}>
-        <Reveal className={s.nextLabel}>Other services</Reveal>
-        <Stagger className={s.otherList}>
-          {others.map(o => (
-            <StaggerItem as="link" key={o.slug} href={`/services/${o.slug}`} className={s.otherRow}>
-              <span className={s.otherNum}>{o.num}</span>
-              <span className={s.otherName}>
-                {o.name}
-                <span className={s.otherSub}>{o.sub}</span>
-              </span>
-              <span className={s.otherArrow}><ArrowRight /></span>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+      <section aria-labelledby="other-title" className="cp-section">
+        <div className="cp-container">
+          <h2 id="other-title" className="cp-eyebrow">Other services</h2>
+          <ul className="cp-g3" style={{ marginTop: 24 }}>
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/services/${o.slug}`} className={`cp-card cp-lift cp-arrow ${s.other}`}>
+                  <span className="cp-num">{o.num}</span>
+                  <b>{o.name}</b>
+                  <span className={s.sub}>{o.sub}</span>
+                  <span className={s.more}>Learn more <Arrow /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* ── CTA ── */}
-      <CtaBand
-        title={<>Ready to get<br /><em>started?</em></>}
-        text="Book a free 30-minute call and let's talk about what you're building."
-      />
-
-      {/* ── FOOTER ── */}
-      <SiteFooter />
-
-    </div>
+      <CtaBand lead="Ready to get" tail="started?" text="Book a free 30-minute call and let’s talk about what you’re building." />
+    </SiteShell>
   );
 }
