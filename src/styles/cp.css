@@ -222,8 +222,10 @@ body:has(.cp-root) { background: var(--cp-paper); }
 .cp-figcap { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--cp-muted); }
 
 /* Project card */
+/* overflow: clip (not hidden) so the card isn't a scroll container: the parallax timeline on
+   its image frame then tracks the page. hidden stays as the fallback for older browsers. */
 .cp-pcard {
-  display: flex; flex-direction: column; overflow: hidden; height: 100%;
+  display: flex; flex-direction: column; overflow: hidden; overflow: clip; height: 100%;
   background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 18px;
   color: var(--cp-ink); text-decoration: none;
 }
@@ -237,7 +239,7 @@ body:has(.cp-root) { background: var(--cp-paper); }
 
 /* Feature card: image beside copy (featured project, next project). */
 .cp-feature {
-  display: flex; flex-wrap: wrap; overflow: hidden; background: var(--cp-surface);
+  display: flex; flex-wrap: wrap; overflow: hidden; overflow: clip; background: var(--cp-surface);
   border: 1px solid var(--cp-line); border-radius: 22px; color: var(--cp-ink); text-decoration: none;
 }
 .cp-feature-media { flex: 1 1 560px; position: relative; min-height: 460px; overflow: hidden; }
@@ -379,6 +381,9 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 @keyframes cp-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes cp-vt-out { to { opacity: 0; } }
 @keyframes cp-vt-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes cp-par-img { from { translate: 0 -4%; } to { translate: 0 4%; } }
+@keyframes cp-par-near { to { translate: 0 -96px; } }
+@keyframes cp-par-far { to { translate: 0 -28px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* <main> remounts on every navigation (SiteShell keys it), so client-side moves fade in too. */
@@ -397,6 +402,23 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   /* Progressive: without scroll-driven animations, content simply shows. */
   @supports (animation-timeline: view()) {
     .cp-reveal { animation: cp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+
+    /* Parallax. Framed images drift slower than the page while their frame crosses the screen.
+       The frame names its own timeline: an overflow:hidden frame is a scroll container, so the
+       image inside can't use view() directly. The image is scaled up just enough that the
+       drift never shows the frame's edge. Uses the separate translate/scale properties, so it
+       composes with the hover zoom (transform) instead of replacing it. */
+    .cp-par { view-timeline: --cp-par block; }
+    .cp-par img {
+      scale: 1.08;
+      animation: cp-par-img linear both;
+      animation-timeline: --cp-par;
+      animation-range: cover 0% cover 100%;
+    }
+    /* Hero layers: the phone (nearer) moves faster than the browser behind it. */
+    .cp-par-near, .cp-par-far { animation: linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+    .cp-par-near { animation-name: cp-par-near; }
+    .cp-par-far { animation-name: cp-par-far; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

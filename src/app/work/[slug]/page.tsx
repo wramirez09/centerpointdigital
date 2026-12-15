@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </ul>
           </div>
           {heroSrc && (
-            <div className={styles.heroFrame} style={{ background: imgBg }}>
+            <div className={`${styles.heroFrame} cp-par`} style={{ background: imgBg }}>
               <HeroImage src={heroSrc} alt={heroImgAlt} gallery={gallery} pages={heroPages} highlights={highlights?.items} />
             </div>
           )}
@@ -201,7 +201,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="cp-container">
             <p className="cp-eyebrow">Next project</p>
             <article className="cp-feature cp-card-link cp-lift cp-zoom cp-arrow cp-reveal" style={{ marginTop: 24 }}>
-              <div className="cp-feature-media" style={{ flexBasis: 520, minHeight: 340, background: next.imgBg }}>
+              <div className="cp-feature-media cp-par" style={{ flexBasis: 520, minHeight: 340, background: next.imgBg }}>
                 {next.imgSrc && (
                   <Image src={next.imgSrc} alt={next.imgLabel} fill sizes="(max-width: 1000px) 100vw, 640px"
                     style={{ objectFit: 'cover', objectPosition: 'center top' }} />

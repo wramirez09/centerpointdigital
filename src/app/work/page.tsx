@@ -41,7 +41,7 @@ export default function WorkPage() {
         <div className="cp-container">
           <h2 id="featured-title" className="cp-eyebrow">Featured project</h2>
           <article className={`cp-feature cp-card-link cp-zoom cp-arrow cp-reveal ${s.featuredCard}`}>
-            <div className={`cp-feature-media ${s.media}`} style={{ background: featured.imgBg }}>
+            <div className={`cp-feature-media cp-par ${s.media}`} style={{ background: featured.imgBg }}>
               <Image src={featured.imgSrc!} alt={`${featured.hoverName}: ${featured.imgLabel.toLowerCase()}`} fill priority
                 sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: '75% top' }} />
             </div>
