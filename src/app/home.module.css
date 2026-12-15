@@ -60,7 +60,7 @@
 
 /* ── services bento ── */
 .aiTile {
-  display: flex; flex-direction: column; padding: 36px; border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; padding: 36px; border-radius: 18px; overflow: hidden; overflow: clip;
   background: var(--cp-ink); color: #fff; text-decoration: none;
 }
 .aiTile h3 { margin-top: 16px; }

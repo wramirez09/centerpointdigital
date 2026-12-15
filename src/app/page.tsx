@@ -93,7 +93,7 @@ function WorkCard({ p, span, aspect, position, meta }: { p: Project; span: strin
   const unit = result?.num.match(/^(\d+)(wk)$/);
   return (
     <article className={`${span} cp-pcard cp-lift cp-zoom cp-reveal`}>
-      <div className="cp-pcard-media" style={{ aspectRatio: aspect }}>
+      <div className="cp-pcard-media cp-par" style={{ aspectRatio: aspect }}>
         <Image src={p.imgSrc!} alt={p.imgLabel} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
           style={{ objectFit: 'cover', objectPosition: position }} />
       </div>
@@ -153,7 +153,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div className={s.heroArt}>
-            <figure className={s.browser}>
+            <figure className={`${s.browser} cp-par-far`}>
               <div className={s.browserBar} aria-hidden="true">
                 <i /><i /><i />
                 <span>Spotless Carwash · Wash packages</span>
@@ -161,7 +161,7 @@ export default function HomePage() {
               <Image src="/images/projects/spotless/packages.webp" width={1500} height={885} priority
                 sizes="(max-width: 1000px) 100vw, 560px" alt="Spotless Carwash wash packages page, designed and built by CenterPoint" />
             </figure>
-            <Image src="/images/projects/noteDoctorAi_ios/sign-in.webp" width={472} height={988} className={s.phone}
+            <Image src="/images/projects/noteDoctorAi_ios/sign-in.webp" width={472} height={988} className={`${s.phone} cp-par-near`}
               sizes="150px" alt="NoteDoctor.AI iOS app sign-in screen" />
           </div>
         </div>
@@ -237,7 +237,7 @@ export default function HomePage() {
               <h3 className="cp-h3-xl">Custom LLM apps and retrieval pipelines, built for production.</h3>
               <p className="cp-p">RAG pipelines, public APIs and MCP servers that put your engine inside Claude, Cursor and ChatGPT.</p>
               <div style={{ marginTop: 'auto', paddingTop: 32 }}>
-                <div className={s.aiShot}>
+                <div className={`${s.aiShot} cp-par`}>
                   <Image src="/images/projects/noteDoctorAi_webApp/assistant.webp" alt="NoteDoctor.AI prior authorization assistant"
                     fill sizes="(max-width: 1000px) 100vw, 620px" style={{ objectFit: 'cover', objectPosition: 'right top' }} />
                 </div>
@@ -280,7 +280,7 @@ export default function HomePage() {
           </div>
           <div className="cp-bento">
             <article className={`cp-w-12 cp-feature cp-card-link cp-zoom cp-arrow cp-reveal ${s.featured}`}>
-              <div className="cp-feature-media" style={{ background: featured.imgBg }}>
+              <div className="cp-feature-media cp-par" style={{ background: featured.imgBg }}>
                 <Image src={featured.imgSrc!} alt="NoteDoctor.AI prior authorization summary screen" fill
                   sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: '75% top' }} />
               </div>

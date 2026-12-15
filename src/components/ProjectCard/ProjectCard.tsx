@@ -26,7 +26,8 @@ export default function ProjectCard({
   return (
     <article className={`${className} cp-pcard cp-lift cp-zoom cp-arrow cp-reveal`}>
       {/* Wide banners are 2600×680; show them whole. */}
-      <div className="cp-pcard-media" style={{ aspectRatio: wide ? '2600 / 680' : aspect, background: p.imgBg || 'var(--cp-paper)' }}>
+      <div className={`cp-pcard-media${p.imgObjectFit === 'contain' ? '' : ' cp-par'}`}
+        style={{ aspectRatio: wide ? '2600 / 680' : aspect, background: p.imgBg || 'var(--cp-paper)' }}>
         {src && (
           <Image src={src} alt={p.imgLabel || p.name} fill sizes={sizes}
             style={{ objectFit: p.imgObjectFit === 'contain' ? 'contain' : 'cover', objectPosition: 'center top' }} />
