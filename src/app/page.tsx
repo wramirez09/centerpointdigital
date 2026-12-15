@@ -78,6 +78,7 @@ const STRUCTURED_DATA = {
   description: DESCRIPTION,
   foundingDate: '2018',
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' },
+  sameAs: [SITE.linkedin],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',
