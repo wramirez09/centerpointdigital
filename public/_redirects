@@ -1,0 +1,7 @@
+# Leftover URLs from the old site template that have a real page now.
+# Every other old template URL (/blog, /signin, ...) returns 404.
+/services            /#services        301
+/services/           /#services        301
+/projects            /work             301
+/projects/           /work             301
+/projects/one-stop   /work/one-stop    301
