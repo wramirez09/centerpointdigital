@@ -7,4 +7,6 @@ export const SITE = {
   telE164: '+1-773-780-0098',
   city: 'Chicago',
   region: 'IL',
+  linkedin: 'https://www.linkedin.com/company/center-point-digital-consultants/',
+  behance: 'https://www.behance.net/wramirez09',
 } as const;
