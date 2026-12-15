@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {/* ── RESULTS ── */}
       {results && results.length > 0 && (
         <section aria-label="Results" className={`cp-band ${styles.resultsBand}`}>
-          <div className="cp-container cp-stats">
+          <div className={`cp-container cp-stats${results.length === 5 ? ' cp-stats5' : ''}`}>
             {results.map((r) => (
               <div key={r.lbl} className="cp-reveal">
                 <p className="cp-stat cp-stat-md"><StatNum num={r.num} /></p>

@@ -27,6 +27,7 @@ export interface Project {
   desc:           string
   imgBg:          string
   imgSrc?:        string   // card + featured card image
+  workImgSrc?:    string   // Work page card: a full-screen grab sized to the card (falls back to imgSrc)
   imgObjectFit?:  'cover' | 'contain'
   wideImgSrc?:    string   // banner for a full-row card (coming-soon cards span the grid)
   imgLabel:       string
@@ -70,6 +71,7 @@ const PROJECTS: Project[] = [
     desc: 'RAG-powered prior authorization readiness app built with Next.js, LangChain, and OpenAI, plus a public screening API and an MCP server that puts the engine inside Claude, Cursor, and ChatGPT.',
     imgBg: '#0d1017',
     imgSrc: '/images/projects/noteDoctorAi_webApp/request-summary.webp',
+    workImgSrc: '/images/projects/noteDoctorAi_webApp/app-request-light.webp',
     imgLabel: 'Prior auth interface',
     hoverName: 'Prior Auth Engine',
     tall: true,
@@ -92,7 +94,8 @@ const PROJECTS: Project[] = [
       { num: '8wk',  lbl: 'concept to production deployment' },
       { num: 'RAG',  lbl: 'retrieval-augmented generation with LangChain + OpenAI' },
       { num: 'PDF',  lbl: 'branded export of every generated authorization' },
-      { num: 'API',  lbl: 'public REST API and MCP server on the same engine' },
+      { num: 'API',  lbl: 'public REST API with scoped, self-serve keys' },
+      { num: 'MCP',  lbl: 'server for Claude, ChatGPT and Cursor, with OAuth sign-in' },
     ],
     overview: {
       sidebar: 'A full-stack RAG application that generates prior authorization summaries from clinical inputs — with a split-panel UI, swappable layout, PDF export, authentication, and Stripe billing.',
@@ -192,6 +195,7 @@ const PROJECTS: Project[] = [
     desc: 'Full marketing site for an AI-powered prior authorization platform — design, development, content, and end-to-end deployment.',
     imgBg: '#0d1017',
     imgSrc: '/images/projects/noteDoctorAi/home-hero.webp',
+    workImgSrc: '/images/projects/noteDoctorAi/home-1440-light.webp',
     imgLabel: 'NoteDoctor.AI homepage',
     hoverName: 'NoteDoctor.AI',
     tall: false,
@@ -272,7 +276,8 @@ const PROJECTS: Project[] = [
     year: '2025',
     desc: 'Full website design, development, content creation, SEO, and deployment for a local property maintenance company. Built with Next.js and Tailwind CSS.',
     imgBg: '#3a2e25',
-    imgSrc: '/images/projects/oneStop/hero.webp',
+    imgSrc: '/images/projects/oneStop/hero-2026.webp',
+    workImgSrc: '/images/projects/oneStop/home-1440.webp',
     imgLabel: 'Website homepage',
     hoverName: '1 Stop Property Maintenance',
     tall: false,
@@ -283,9 +288,10 @@ const PROJECTS: Project[] = [
     scope:    ['Web design', 'Content creation', 'SEO', 'Server configuration', 'Deployment'],
     stack:    ['Next.js', 'Tailwind CSS'],
     heroImgAlt: '1 Stop Property Maintenance website',
-    heroImgSrc: '/images/projects/oneStop/hero.webp',
+    heroImgSrc: '/images/projects/oneStop/hero-2026.webp',
     heroPages: [
-      { label: 'Home', src: '/images/projects/oneStop/full-page.webp', width: 1600, height: 6058 },
+      { label: 'Home', src: '/images/projects/oneStop/full-page-2026.webp', width: 1600, height: 9610 },
+      { label: 'Free estimate', src: '/images/projects/oneStop/estimate-full-2026.webp', width: 1600, height: 2630 },
     ],
     results: [
       { num: '4wk',  lbl: 'brief to live site' },
@@ -310,11 +316,11 @@ const PROJECTS: Project[] = [
       ],
     },
     gallery: [
-      { bg: '#3a2e25', src: '/images/projects/oneStop/hero.webp',         label: 'Homepage hero', size: 'wide' },
-      { bg: '#0f1722', src: '/images/projects/oneStop/pricing.webp',       label: 'Transparent pricing', size: 'standard' },
-      { bg: '#0f1722', src: '/images/projects/oneStop/services.webp',      label: 'Services overview', size: 'standard' },
-      { bg: '#1a2230', src: '/images/projects/oneStop/trust.webp',         label: 'Building trust', size: 'standard' },
-      { bg: '#141b27', src: '/images/projects/oneStop/contact.webp',       label: 'Contact & enquiry form', size: 'standard' },
+      { bg: '#3a2e25', src: '/images/projects/oneStop/hero-2026.webp',     label: 'Homepage hero', size: 'wide' },
+      { bg: '#0f1722', src: '/images/projects/oneStop/plans-2026.webp',    label: 'Maintenance plans', size: 'standard' },
+      { bg: '#0f1722', src: '/images/projects/oneStop/services-2026.webp', label: 'Services overview', size: 'standard' },
+      { bg: '#1a2230', src: '/images/projects/oneStop/compare-2026.webp',  label: 'One crew instead of three contractors', size: 'standard' },
+      { bg: '#141b27', src: '/images/projects/oneStop/estimate-2026.webp', label: 'Free estimate form', size: 'standard' },
     ],
     process: [
       { period: 'Week 01',    title: 'Discovery & content strategy', body: 'Service audit, target audience mapping, keyword research, sitemap, and content brief for all pages.' },
@@ -341,6 +347,7 @@ const PROJECTS: Project[] = [
     desc: 'Website for a Forest Park car wash: touchless wash packages, two locations, a self-serve guide, and online wash-token sales with Stripe checkout. Built with Next.js and Sanity.',
     imgBg: '#1d4ed8',
     imgSrc: '/images/projects/spotless/hero.webp',
+    workImgSrc: '/images/projects/spotless/home-1440.webp',
     imgLabel: 'Homepage hero',
     hoverName: 'Spotless Carwash',
     tall: false,
@@ -406,6 +413,7 @@ const PROJECTS: Project[] = [
     desc: 'Spec redesign pitched to a Chicago vegan ice cream shop: a Google Sites page with an image-only menu, rebuilt as a bold, fast site with a real text menu and a weekly flavor calendar.',
     imgBg: '#ee3d8b',
     imgSrc: '/images/projects/runawayCow/hero.webp',
+    workImgSrc: '/images/projects/runawayCow/home-1440.webp',
     imgLabel: 'Redesigned homepage hero',
     hoverName: 'Runaway Cow',
     tall: false,
@@ -482,6 +490,7 @@ const PROJECTS: Project[] = [
     desc: 'Website for a Chicago-area ISO 9001 and quality management consultancy: a services hub with five service pages, an About page, and a consultation form, deployed on Cloudflare Pages.',
     imgBg: '#262c35',
     imgSrc: '/images/projects/sterlingFoster/card.webp',
+    workImgSrc: '/images/projects/sterlingFoster/home-2100.webp',
     imgLabel: 'Sterling Foster Consulting homepage',
     hoverName: 'Sterling Foster Consulting',
     tall: false,

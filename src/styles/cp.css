@@ -81,6 +81,7 @@ body:has(.cp-root) { background: var(--cp-paper); }
 .cp-w-12 { grid-column: span 12; }
 
 .cp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+@media (min-width: 1001px) { .cp-stats5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .cp-masonry { columns: 3; column-gap: 16px; }
 .cp-masonry > * { break-inside: avoid; margin-bottom: 16px; }
 .cp-sticky { position: sticky; top: 112px; }

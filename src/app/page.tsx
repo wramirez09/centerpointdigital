@@ -50,6 +50,12 @@ const WORK = [
   { slug: 'one-stop', span: 'cp-w-5', aspect: '4 / 3', position: 'center center', meta: 'Next.js, Tailwind CSS', img: '/images/projects/oneStop/home-redesign.webp' },
 ];
 
+// The featured case study's two stats on this page (the case study itself lists five).
+const FEATURED_STATS = [
+  { num: '8wk', lbl: 'concept to production deployment' },
+  { num: 'API', lbl: 'public REST API and MCP server on the same engine' },
+];
+
 // Earlier agency work shown as thumbnails on the "Before CenterPoint" card.
 const ARCHIVE_THUMBS = [
   'unitedhealthcare-microsite',
@@ -314,7 +320,7 @@ export default function HomePage() {
                 </h3>
                 <p className="cp-p" style={{ marginTop: 16 }}>{featured.desc}</p>
                 <div className={s.featuredStats}>
-                  {featured.results!.filter((r) => ['8wk', 'API'].includes(r.num)).map((r) => (
+                  {FEATURED_STATS.map((r) => (
                     <div key={r.num}>
                       <b>{r.num === '8wk' ? <>8<span className="cp-unit" style={{ fontSize: 22 }}>wk</span></> : r.num}</b>
                       <span>{r.lbl.charAt(0).toUpperCase() + r.lbl.slice(1)}</span>

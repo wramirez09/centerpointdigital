@@ -17,7 +17,8 @@ export const metadata = pageMeta({
 });
 
 export default function WorkPage() {
-  const live = GRID_PROJECTS.filter((p) => !p.comingSoon);
+  // Cards on this page use full-screen grabs sized to the card where a project has one.
+  const live = GRID_PROJECTS.filter((p) => !p.comingSoon).map((p) => ({ ...p, imgSrc: p.workImgSrc ?? p.imgSrc }));
   const soon = GRID_PROJECTS.filter((p) => p.comingSoon);
   const results = featured.featuredResults ?? featured.results?.slice(0, 3) ?? [];
   const meta = ([['Client', featured.client], ['Year', featured.year], ['Timeline', featured.timeline]] as const)
@@ -42,8 +43,8 @@ export default function WorkPage() {
           <h2 id="featured-title" className="cp-eyebrow">Featured project</h2>
           <article className={`cp-feature cp-card-link cp-zoom cp-arrow cp-reveal ${s.featuredCard}`}>
             <div className={`cp-feature-media cp-par ${s.media}`} style={{ background: featured.imgBg }}>
-              <Image src={featured.imgSrc!} alt={`${featured.hoverName}: ${featured.imgLabel.toLowerCase()}`} fill priority
-                sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: '75% top' }} />
+              <Image src={(featured.workImgSrc ?? featured.imgSrc)!} alt={`${featured.hoverName}: ${featured.imgLabel.toLowerCase()}`} fill priority
+                sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
             </div>
             <div className="cp-feature-body">
               <span className="cp-tag">{featured.tag}</span>
