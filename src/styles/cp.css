@@ -125,6 +125,13 @@ body:has(.cp-root) { background: var(--cp-paper); }
 .cp-h3-xl { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
 .cp-h3-card { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
 .cp-tail { color: var(--cp-gray); }
+.cp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Typed tail (TypedTail.tsx): four phrases stacked in one cell; only the first shows without motion. */
+.cp-type { display: inline-grid; }
+.cp-ph { grid-area: 1 / 1; }
+.cp-ph ~ .cp-ph { opacity: 0; }
+.cp-ch::before { content: attr(data-c); }
 .cp-lead { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--cp-body); }
 .cp-text { margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: var(--cp-body); }
 .cp-p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--cp-body); }
@@ -384,6 +391,9 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 @keyframes cp-par-img { from { translate: 0 -4%; } to { translate: 0 4%; } }
 @keyframes cp-par-near { to { translate: 0 -96px; } }
 @keyframes cp-par-far { to { translate: 0 -28px; } }
+/* Typed tail: a phrase is on for the first quarter of the 16s cycle, a letter for the last quarter of its own. */
+@keyframes cp-ph { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes cp-ch { 0%, 74.99% { opacity: 0; } 75%, 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* <main> remounts on every navigation (SiteShell keys it), so client-side moves fade in too. */
@@ -398,6 +408,8 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   .cp-arrow svg { transition: transform 0.2s ease; }
   .cp-arrow:hover svg { transform: translateX(3px); }
   .cp-ul { transition: background-size 0.25s ease; }
+  .cp-ph { animation: cp-ph 16s linear infinite both; }
+  .cp-ch { animation: cp-ch 16s linear infinite both; }
 
   /* Progressive: without scroll-driven animations, content simply shows. */
   @supports (animation-timeline: view()) {

@@ -4,6 +4,7 @@ import SiteShell from '@/components/SiteShell/SiteShell';
 import AgencyLogos from '@/components/AgencyLogos/AgencyLogos';
 import ContactForm from '@/components/ContactForm/ContactForm';
 import { Arrow, Check, QuoteMark } from '@/components/Icons/Icons';
+import TypedTail from '@/components/TypedTail/TypedTail';
 import { jsonLd, pageMeta } from '@/components/seo';
 import { SITE } from '@/components/site';
 import PROJECTS, { type Project } from './work/projects';
@@ -18,6 +19,14 @@ export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path:
 const project = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const service = (slug: string) => SERVICES.find((x) => x.slug === slug)!;
 const unquote = (q: string) => q.trim().replace(/^["“]|["”]$/g, '');
+
+// The hero's gray ending types these out in turn; the first is the headline's text.
+const HERO_TAILS: [string, string, string, string] = [
+  'that ship in weeks, not months.',
+  'built for production, not demos.',
+  'designed and built by one team.',
+  'that turn visitors into customers.',
+];
 
 const PROBLEMS = [
   { title: 'Timelines that slide for months', body: 'Weekly check-ins turn into monthly ones, and the launch date keeps moving.', fix: 'Most projects ship in weeks — four on average.' },
@@ -38,7 +47,17 @@ const TILES = [
 const WORK = [
   { slug: 'spotless-carwash', span: 'cp-w-7', aspect: '16 / 9', position: 'left top', meta: 'Next.js, Sanity, Stripe' },
   { slug: 'sterling-foster', span: 'cp-w-5', aspect: '4 / 3', position: 'center top', meta: 'Static site, Cloudflare Pages' },
-  { slug: 'one-stop', span: 'cp-w-5', aspect: '4 / 3', position: 'center center', meta: 'Next.js, Tailwind CSS' },
+  { slug: 'one-stop', span: 'cp-w-5', aspect: '4 / 3', position: 'center center', meta: 'Next.js, Tailwind CSS', img: '/images/projects/oneStop/home-redesign.webp' },
+];
+
+// Earlier agency work shown as thumbnails on the "Before CenterPoint" card.
+const ARCHIVE_THUMBS = [
+  'unitedhealthcare-microsite',
+  'high-fidelity-prototypes-slimjim-com',
+  'prep4love-microsite',
+  'blackbook-studio',
+  'wordpress-development-trisect-digital',
+  'who-is-the-7th-man',
 ];
 
 const ARCHIVE = [
@@ -89,13 +108,13 @@ const STRUCTURED_DATA = {
   },
 };
 
-function WorkCard({ p, span, aspect, position, meta }: { p: Project; span: string; aspect: string; position: string; meta: string }) {
+function WorkCard({ p, span, aspect, position, meta, img }: { p: Project; span: string; aspect: string; position: string; meta: string; img?: string }) {
   const result = p.results?.[0];
   const unit = result?.num.match(/^(\d+)(wk)$/);
   return (
     <article className={`${span} cp-pcard cp-lift cp-zoom cp-reveal`}>
       <div className="cp-pcard-media cp-par" style={{ aspectRatio: aspect }}>
-        <Image src={p.imgSrc!} alt={p.imgLabel} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
+        <Image src={img ?? p.imgSrc!} alt={p.imgLabel} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
           style={{ objectFit: 'cover', objectPosition: position }} />
       </div>
       <div className="cp-pcard-body">
@@ -133,7 +152,7 @@ export default function HomePage() {
           <div className={s.heroCopy}>
             <p className="cp-eyebrow">Design &amp; engineering studio</p>
             <h1 id="hero-title" className="cp-h1 cp-h1-hero">
-              Websites, apps and AI <span className="cp-tail">that ship in weeks, not months.</span>
+              Websites, apps and AI <TypedTail phrases={HERO_TAILS} />
             </h1>
             <p className={`cp-lead ${s.heroLead}`}>
               CenterPoint designs and builds the whole thing — brand, site or app, content, SEO and AI features — so you
@@ -162,8 +181,8 @@ export default function HomePage() {
               <Image src="/images/projects/spotless/packages.webp" width={1500} height={885} priority
                 sizes="(max-width: 1000px) 100vw, 560px" alt="Spotless Carwash wash packages page, designed and built by CenterPoint" />
             </figure>
-            <Image src="/images/projects/noteDoctorAi_ios/sign-in.webp" width={472} height={988} className={`${s.phone} cp-par-near`}
-              sizes="150px" alt="NoteDoctor.AI iOS app sign-in screen" />
+            <Image src="/images/projects/spotless/mobile-home-phone.webp" width={472} height={988} className={`${s.phone} cp-par-near`}
+              sizes="150px" alt="Spotless Carwash website on a phone" />
           </div>
         </div>
       </section>
@@ -239,7 +258,7 @@ export default function HomePage() {
               <p className="cp-p">RAG pipelines, public APIs and MCP servers that put your engine inside Claude, Cursor and ChatGPT.</p>
               <div style={{ marginTop: 'auto', paddingTop: 32 }}>
                 <div className={`${s.aiShot} cp-par`}>
-                  <Image src="/images/projects/noteDoctorAi_webApp/assistant.webp" alt="NoteDoctor.AI prior authorization assistant"
+                  <Image src="/images/projects/noteDoctorAi_webApp/assistant-light.webp" alt="NoteDoctor.AI prior authorization assistant"
                     fill sizes="(max-width: 1000px) 100vw, 620px" style={{ objectFit: 'cover', objectPosition: 'right top' }} />
                 </div>
                 <div className={s.aiFoot}>
@@ -282,8 +301,8 @@ export default function HomePage() {
           <div className="cp-bento">
             <article className={`cp-w-12 cp-feature cp-card-link cp-zoom cp-arrow cp-reveal ${s.featured}`}>
               <div className="cp-feature-media cp-par" style={{ background: featured.imgBg }}>
-                <Image src={featured.imgSrc!} alt="NoteDoctor.AI prior authorization summary screen" fill
-                  sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: '75% top' }} />
+                <Image src="/images/projects/noteDoctorAi_webApp/app-landing-light.webp" alt="NoteDoctor.AI app landing page" fill
+                  sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: 'center center' }} />
               </div>
               <div className="cp-feature-body">
                 <div className="cp-pcard-tags">
@@ -308,15 +327,24 @@ export default function HomePage() {
               </div>
             </article>
             {WORK.map((w) => <WorkCard key={w.slug} p={project(w.slug)} {...w} />)}
-            <div className={`cp-w-7 cp-reveal ${s.archive}`}>
+            <div className={`cp-w-7 cp-card-link cp-lift cp-zoom cp-arrow cp-reveal ${s.archive}`}>
               <p className="cp-eyebrow cp-eyebrow-dark">Before CenterPoint</p>
               <h3 className="cp-h3-xl" style={{ marginTop: 16 }}>Earlier work for agencies and their clients.</h3>
               <p className="cp-p" style={{ marginTop: 12, color: 'var(--cp-dark-body)' }}>Microsites, prototypes and campaign builds, published on Behance.</p>
+              <div className={s.archiveThumbs}>
+                {ARCHIVE_THUMBS.map((name) => (
+                  <div key={name} className={s.archiveThumb}>
+                    <Image src={`/images/projects/agency/${name}.webp`} alt="" fill sizes="(max-width: 640px) 30vw, 200px"
+                      style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+                  </div>
+                ))}
+              </div>
               <ul className={s.archiveList}>
                 {ARCHIVE.map(([name, year]) => <li key={name}><span>{name}</span><span>{year}</span></li>)}
               </ul>
-              <Link href="/work#archive" className="cp-link cp-link-light cp-arrow cp-on-dark" style={{ marginTop: 'auto', paddingTop: 24 }}>
-                Browse the archive <Arrow />
+              {/* The whole card opens the agency page: the link stretches over it. */}
+              <Link href="/for-agencies" className={`cp-stretch cp-link cp-link-light ${s.archiveLink}`} style={{ marginTop: 'auto', paddingTop: 24 }}>
+                Work with us as an agency <Arrow />
               </Link>
             </div>
             <div className={`cp-w-12 cp-card cp-reveal ${s.more}`}>
