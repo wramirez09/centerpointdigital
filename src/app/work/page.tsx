@@ -21,6 +21,10 @@ export default function WorkPage() {
   const live = GRID_PROJECTS.filter((p) => !p.comingSoon).map((p) => ({ ...p, imgSrc: p.workImgSrc ?? p.imgSrc }));
   const soon = GRID_PROJECTS.filter((p) => p.comingSoon);
   const results = featured.featuredResults ?? featured.results?.slice(0, 3) ?? [];
+  const link = featured.featuredLink;   // e.g. the live app, in place of the case study
+  const titleLines = (featured.featuredTitle ?? featured.name).split('\n').map((line, i) => (
+    <span key={line}>{i > 0 && <br />}{line}</span>
+  ));
   const meta = ([['Client', featured.client], ['Year', featured.year], ['Timeline', featured.timeline]] as const)
     .filter(([, v]) => v);
 
@@ -49,11 +53,11 @@ export default function WorkPage() {
             <div className="cp-feature-body">
               <span className="cp-tag">{featured.tag}</span>
               <h3 className="cp-h3-card" style={{ marginTop: 20 }}>
-                <Link href={`/work/${featured.slug}`} className="cp-stretch">
-                  {(featured.featuredTitle ?? featured.name).split('\n').map((line, i) => (
-                    <span key={line}>{i > 0 && <br />}{line}</span>
-                  ))}
-                </Link>
+                {link
+                  ? <a href={link.href} target="_blank" rel="noopener" className="cp-stretch">
+                      {titleLines}<span className="cp-sr"> (opens in a new tab)</span>
+                    </a>
+                  : <Link href={`/work/${featured.slug}`} className="cp-stretch">{titleLines}</Link>}
               </h3>
               <p className="cp-p" style={{ marginTop: 16 }}>{featured.featuredDesc ?? featured.desc}</p>
               <dl className={s.meta}>
@@ -64,7 +68,7 @@ export default function WorkPage() {
                   <div key={r.lbl}><b><StatNum num={r.num} /></b><span>{cap(r.lbl)}</span></div>
                 ))}
               </div>
-              <span className={s.cardLink} aria-hidden="true">Read the case study <Arrow /></span>
+              <span className={s.cardLink} aria-hidden="true">{link?.label ?? 'Read the case study'} <Arrow /></span>
             </div>
           </article>
         </div>

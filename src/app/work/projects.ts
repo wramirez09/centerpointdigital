@@ -37,6 +37,7 @@ export interface Project {
   featuredTitle?: string
   featuredDesc?:  string
   featuredResults?: ProjectResult[]
+  featuredLink?:  { href: string; label: string }  // Work page featured card: links here (new tab) instead of the case study
   // detail page
   title:          string[]
   client:         string
@@ -82,6 +83,7 @@ const PROJECTS: Project[] = [
       { num: 'API', lbl: 'public REST API with scoped keys' },
       { num: 'MCP', lbl: 'screenings inside Claude and ChatGPT' },
     ],
+    featuredLink: { href: 'https://app.notedoctor.ai', label: 'Visit the app' },
     title: ['NoteDoctor.AI', 'Prior Auth Engine.'],
     client: 'NoteDoctor.AI',
     timeline: '8 weeks',
@@ -193,7 +195,7 @@ const PROJECTS: Project[] = [
     name: 'NoteDoctor.AI Marketing Site',
     year: '2025',
     desc: 'Full marketing site for an AI-powered prior authorization platform — design, development, content, and end-to-end deployment.',
-    imgBg: '#0d1017',
+    imgBg: '#F6F8FC',
     imgSrc: '/images/projects/noteDoctorAi/home-hero.webp',
     workImgSrc: '/images/projects/noteDoctorAi/home-1440-light.webp',
     imgLabel: 'NoteDoctor.AI homepage',
@@ -213,14 +215,14 @@ const PROJECTS: Project[] = [
     scope:    ['Web design', 'Content & copy', 'Server configuration', 'Domain transfer', 'Deployment'],
     stack:    ['Next.js'],
     heroImgAlt: 'NoteDoctor.AI homepage hero',
-    heroImgSrc: '/images/projects/noteDoctorAi/home-hero.webp',
+    heroImgSrc: '/images/projects/noteDoctorAi/home-hero-light.webp',   // the site in its light theme
     heroPages: [
-      { label: 'Home', src: '/images/projects/noteDoctorAi/pages/home.webp', width: 1600, height: 6649 },
-      { label: 'For You', src: '/images/projects/noteDoctorAi/pages/for-you.webp', width: 1600, height: 3704 },
-      { label: 'Pricing', src: '/images/projects/noteDoctorAi/pages/pricing.webp', width: 1600, height: 1893 },
-      { label: 'Developers', src: '/images/projects/noteDoctorAi/pages/developers.webp', width: 1600, height: 4910 },
-      { label: 'Developers · MCP', src: '/images/projects/noteDoctorAi/pages/developers-mcp.webp', width: 1600, height: 6234 },
-      { label: 'Contact', src: '/images/projects/noteDoctorAi/pages/contact.webp', width: 1600, height: 1188 },
+      { label: 'Home', src: '/images/projects/noteDoctorAi/pages/home-light.webp', width: 1600, height: 6649 },
+      { label: 'For You', src: '/images/projects/noteDoctorAi/pages/for-you-light.webp', width: 1600, height: 3697 },
+      { label: 'Pricing', src: '/images/projects/noteDoctorAi/pages/pricing-light.webp', width: 1600, height: 1893 },
+      { label: 'Developers', src: '/images/projects/noteDoctorAi/pages/developers-light.webp', width: 1600, height: 5026 },
+      { label: 'Developers · MCP', src: '/images/projects/noteDoctorAi/pages/developers-mcp-light.webp', width: 1600, height: 6223 },
+      { label: 'Contact', src: '/images/projects/noteDoctorAi/pages/contact-light.webp', width: 1600, height: 1190 },
     ],
     results: [
       { num: '3wk',  lbl: 'kickoff to live deployment' },
@@ -246,11 +248,11 @@ const PROJECTS: Project[] = [
       ],
     },
     gallery: [
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi/home-hero.webp',     label: 'Homepage hero — Cut the Red Tape', size: 'wide' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi/for-you.png',  label: 'Built for every role', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi/problem.png',  label: 'The problem, backed by data', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi/features.png', label: 'How NoteDoctor helps', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi/pricing.png',  label: 'Transparent, usage-based pricing', size: 'standard' },
+      { bg: '#F6F8FC', src: '/images/projects/noteDoctorAi/home-hero-light.webp', label: 'Homepage hero — Cut the Red Tape', size: 'wide' },
+      { bg: '#F6F8FC', src: '/images/projects/noteDoctorAi/for-you-light.webp',   label: 'Built for every role', size: 'standard' },
+      { bg: '#F6F8FC', src: '/images/projects/noteDoctorAi/problem-light.webp',   label: 'The problem, backed by data', size: 'standard' },
+      { bg: '#F6F8FC', src: '/images/projects/noteDoctorAi/helps-light.webp',     label: 'How NoteDoctor helps', size: 'standard' },
+      { bg: '#F6F8FC', src: '/images/projects/noteDoctorAi/pricing-light.webp',   label: 'Transparent, usage-based pricing', size: 'standard' },
     ],
     process: [
       { period: 'Week 01',    title: 'Discovery & content strategy', body: 'Audience mapping, pain point research, competitive analysis, sitemap architecture, and content brief for all pages.' },
@@ -285,7 +287,7 @@ const PROJECTS: Project[] = [
     client: '1 Stop Property Maintenance Inc.',
     timeline: '4 weeks',
     services: ['Web Design', 'Next.js Development', 'Tailwind CSS', 'Content Creation', 'SEO', 'Server Configuration', 'Deployment'],
-    scope:    ['Web design', 'Content creation', 'SEO', 'Server configuration', 'Deployment'],
+    scope:    ['Web design', 'Content creation', 'Branding', 'Logo design', 'UI/UX design', 'SEO', 'Server configuration', 'Deployment'],
     stack:    ['Next.js', 'Tailwind CSS'],
     heroImgAlt: '1 Stop Property Maintenance website',
     heroImgSrc: '/images/projects/oneStop/hero-2026.webp',
@@ -354,7 +356,7 @@ const PROJECTS: Project[] = [
     title: ['Spotless', 'Carwash.'],
     client: 'Spotless Carwash',
     services: ['Web Design', 'Next.js Development', 'Sanity CMS', 'Stripe Checkout', 'Local SEO'],
-    scope:    ['Web design', 'Online token sales', 'Local SEO'],
+    scope:    ['Web design', 'Branding', 'Online token sales', 'Local SEO'],
     stack:    ['Next.js', 'Sanity CMS', 'Stripe Checkout'],
     heroImgAlt: 'Spotless Carwash homepage hero',
     heroImgSrc: '/images/projects/spotless/hero.webp',
@@ -558,6 +560,7 @@ const PROJECTS: Project[] = [
     status: 'Coming soon · in development',
     services: ['iOS App', 'Mobile UI Design', 'Authentication'],
     scope:    ['iOS app', 'Mobile UI design', 'Authentication'],
+    stack:    ['React Native', 'TypeScript'],
     heroImgAlt: 'NoteDoctor.AI iOS sign-in and sign-up screens',
     heroImgSrc: '/images/projects/noteDoctorAi_ios/cover.webp',
     overview: {
