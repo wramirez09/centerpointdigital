@@ -70,8 +70,8 @@ const PROJECTS: Project[] = [
     name: 'NoteDoctor.AI — Prior Auth Engine',
     year: '2025',
     desc: 'RAG-powered prior authorization readiness app built with Next.js, LangChain, and OpenAI, plus a public screening API and an MCP server that puts the engine inside Claude, Cursor, and ChatGPT.',
-    imgBg: '#0d1017',
-    imgSrc: '/images/projects/noteDoctorAi_webApp/request-summary.webp',
+    imgBg: '#F6F7F8',
+    imgSrc: '/images/projects/noteDoctorAi_webApp/request-summary-light.webp',
     workImgSrc: '/images/projects/noteDoctorAi_webApp/app-request-light.webp',
     imgLabel: 'Prior auth interface',
     hoverName: 'Prior Auth Engine',
@@ -91,7 +91,7 @@ const PROJECTS: Project[] = [
     scope:    ['RAG pipeline', 'Public REST API', 'MCP server', 'Auth & billing', 'UI/UX design', 'Deployment'],
     stack:    ['Next.js', 'LangChain', 'OpenAI', 'OAuth 2.1', 'Stripe'],
     heroImgAlt: 'NoteDoctor.AI request form beside an AI-generated prior authorization summary',
-    heroImgSrc: '/images/projects/noteDoctorAi_webApp/request-summary.webp',
+    heroImgSrc: '/images/projects/noteDoctorAi_webApp/request-summary-light.webp',
     results: [
       { num: '8wk',  lbl: 'concept to production deployment' },
       { num: 'RAG',  lbl: 'retrieval-augmented generation with LangChain + OpenAI' },
@@ -166,9 +166,9 @@ const PROJECTS: Project[] = [
       ],
     },
     gallery: [
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/request-summary.webp',      label: 'Request form beside the AI-generated authorization summary', size: 'wide' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/report-checklist.webp', label: 'Report view: required-documentation checklist and determination', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/pdf-summary.png',            label: 'Branded PDF export of the summary', size: 'standard' },
+      { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/request-summary-light.webp', label: 'Request form beside the AI-generated authorization summary', size: 'wide' },
+      { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/report-checklist-light.webp', label: 'Report view: required-documentation checklist and determination', size: 'standard' },
+      { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/pdf-export-light.webp',      label: 'Branded PDF export of the summary', size: 'standard' },
       { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/assistant-starters-light.webp', label: 'AI assistant with guided starter questions', size: 'standard' },
       { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/sign-in-light.webp',   label: 'Secure sign-in with light and dark themes', size: 'standard' },
     ],
@@ -266,7 +266,7 @@ const PROJECTS: Project[] = [
       role: 'Founding Team',
       company: 'NoteDoctor.AI',
     },
-    nextProject: { slug: 'notedoctor-prior-auth', tag: 'AI · API · MCP', title: 'NoteDoctor.AI — Prior Auth Engine', desc: 'RAG-powered prior authorization app with a public screening API and an MCP server for Claude, Cursor, and ChatGPT.', imgBg: '#0d1017' },
+    nextProject: { slug: 'notedoctor-prior-auth', tag: 'AI · API · MCP', title: 'NoteDoctor.AI — Prior Auth Engine', desc: 'RAG-powered prior authorization app with a public screening API and an MCP server for Claude, Cursor, and ChatGPT.', imgBg: '#F6F7F8' },
   },
 
   {
