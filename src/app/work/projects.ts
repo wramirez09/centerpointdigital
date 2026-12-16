@@ -144,7 +144,7 @@ const PROJECTS: Project[] = [
             'Rotate by creating a replacement and revoking the old key; revoked and expired keys stop working immediately.',
           ],
           tags: ['Scoped keys', 'Live / Test', 'Rotation', 'Expiry'],
-          image: { src: '/images/projects/noteDoctorAi_webApp/platform/keys.webp', label: 'API key management', width: 1248, height: 796 },
+          image: { src: '/images/projects/noteDoctorAi_webApp/platform/keys-light.webp', label: 'API key management', width: 1248, height: 620 },
         },
         {
           eyebrow: 'MCP server · available now',
@@ -158,9 +158,9 @@ const PROJECTS: Project[] = [
           ],
           tags: ['MCP', 'OAuth 2.1', 'Claude', 'Cursor', 'ChatGPT'],
           image: {
-            src: '/images/projects/noteDoctorAi_webApp/platform/mcp.webp',
+            src: '/images/projects/noteDoctorAi_webApp/platform/mcp-light.webp', width: 1600, height: 1266,
             label: 'Developer platform: the MCP server and its tools',
-            fullPage: { src: '/images/projects/noteDoctorAi/pages/developers-mcp.webp', width: 1600, height: 6234 },
+            fullPage: { src: '/images/projects/noteDoctorAi/pages/developers-mcp-light.webp', width: 1600, height: 6223 },
           },
         },
       ],
@@ -169,8 +169,8 @@ const PROJECTS: Project[] = [
       { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/request-summary.webp',      label: 'Request form beside the AI-generated authorization summary', size: 'wide' },
       { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/report-checklist.webp', label: 'Report view: required-documentation checklist and determination', size: 'standard' },
       { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/pdf-summary.png',            label: 'Branded PDF export of the summary', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/assistant.webp',      label: 'AI assistant with guided starter questions', size: 'standard' },
-      { bg: '#0d1017', src: '/images/projects/noteDoctorAi_webApp/sign-in-screen.webp',              label: 'Secure sign-in with light and dark themes', size: 'standard' },
+      { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/assistant-starters-light.webp', label: 'AI assistant with guided starter questions', size: 'standard' },
+      { bg: '#F6F7F8', src: '/images/projects/noteDoctorAi_webApp/sign-in-light.webp',   label: 'Secure sign-in with light and dark themes', size: 'standard' },
     ],
     process: [
       { period: 'Week 01–02', title: 'Architecture & design',    body: 'RAG pipeline design, vector store selection, UI/UX for the split-panel interface, auth flow, and Stripe integration planning.' },
