@@ -7,6 +7,7 @@ import ProjectCard from '@/components/ProjectCard/ProjectCard';
 import { Arrow, Check } from '@/components/Icons/Icons';
 import { pageMeta } from '@/components/seo';
 import SERVICES from '../services';
+import { HERO_VISUALS } from './HeroVisual';
 import PROJECTS from '../../work/projects';
 import s from './service.module.css';
 
@@ -30,9 +31,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = SERVICES.find((x) => x.slug === slug);
   if (!service) notFound();
 
-  const { num, name, title, intro, bestFor, overview, offerings, process, stack, workSlugs, faqs } = service;
+  const { num, name, title, intro, bestFor, overview, offerings, process, stack, workSlugs, faqs, listsInOverview } = service;
   const work = workSlugs.map((w) => PROJECTS.find((p) => p.slug === w)).filter((p) => p !== undefined);
   const others = SERVICES.filter((x) => x.slug !== slug);
+  const hero = HERO_VISUALS[slug];
+
+  const lists = (
+    <>
+      <p className="cp-eyebrow">Best for</p>
+      <ul className="cp-checks cp-checks-ink" style={{ marginTop: 16 }}>
+        {bestFor.map((b) => <li key={b}><Check />{b}</li>)}
+      </ul>
+      <div className={s.asideBlock}>
+        <p className="cp-eyebrow">Tools &amp; stack</p>
+        <ul className="cp-chips cp-chips-paper" style={{ marginTop: 12 }}>
+          {stack.map((t) => <li key={t} className="cp-chip">{t}</li>)}
+        </ul>
+      </div>
+    </>
+  );
 
   return (
     <SiteShell pageKey={slug}>
@@ -41,7 +58,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* ── HERO ── */}
       <section aria-labelledby="svc-title" className={s.hero}>
         <div className={`cp-container ${s.heroRow}`}>
-          <div>
+          <div className={hero?.wide ? s.heroTextNarrow : undefined}>
             <p className="cp-eyebrow">Service {num} · {name}</p>
             <h1 id="svc-title" className="cp-h1">
               {title.slice(0, -1).map((line) => <span key={line}>{line}<br /></span>)}
@@ -55,18 +72,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 : <Link href="/work" className="cp-btn-secondary cp-lift">See the work</Link>}
             </div>
           </div>
-          <aside aria-label="Who it’s for" className={s.aside}>
-            <p className="cp-eyebrow">Best for</p>
-            <ul className="cp-checks cp-checks-ink" style={{ marginTop: 16 }}>
-              {bestFor.map((b) => <li key={b}><Check />{b}</li>)}
-            </ul>
-            <div className={s.asideBlock}>
-              <p className="cp-eyebrow">Tools &amp; stack</p>
-              <ul className="cp-chips cp-chips-paper" style={{ marginTop: 12 }}>
-                {stack.map((t) => <li key={t} className="cp-chip">{t}</li>)}
-              </ul>
-            </div>
-          </aside>
+          {hero ? <hero.Visual /> : <aside aria-label="Who it’s for" className={s.aside}>{lists}</aside>}
         </div>
       </section>
 
@@ -76,6 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div>
             <p className="cp-eyebrow">Overview</p>
             {overview.sidebar && <p className="cp-small" style={{ marginTop: 16, fontSize: 15 }}>{overview.sidebar}</p>}
+            {listsInOverview && <div className={s.ovLists}>{lists}</div>}
           </div>
           <div>
             <h2 id="ov-title" className="cp-h2 cp-h2-sm">{overview.heading}</h2>

@@ -3,12 +3,14 @@
 .hero { padding: 48px 24px 104px; }
 .heroRow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px; }
 .heroRow > div { flex: 1 1 600px; }
+.heroRow > .heroTextNarrow { flex-basis: 480px; }   /* beside a wide hero visual */
 .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 .aside {
   flex: 0 1 400px; padding: 32px;
   background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 22px; box-shadow: var(--cp-shadow);
 }
 .asideBlock { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--cp-line); }
+.ovLists { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--cp-line); }
 
 .offer { padding: 28px; }
 .offer h3 { margin-top: 24px; }

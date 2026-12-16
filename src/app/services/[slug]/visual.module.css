@@ -1,0 +1,138 @@
+/* Illustrations beside each service headline (HeroVisual.tsx). Tokens come from styles/cp.css. */
+
+/* ── containers ── */
+.panel {
+  box-sizing: border-box; margin: 0;
+  background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 22px;
+  box-shadow: 0 30px 70px -30px rgba(20, 19, 18, 0.25);
+}
+.wide   { flex: 1 1 440px; min-width: 0; padding: 28px; }   /* grows with the headline column */
+.narrow { flex: 0 1 440px; min-width: 0; padding: 28px; }
+.code   { flex: 0 1 440px; min-width: 0; overflow: hidden; }
+.board  { flex: 0 1 400px; padding: 24px; box-shadow: var(--cp-shadow); }
+
+.svg { display: block; width: 100%; height: auto; margin-top: 20px; }
+.caption { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cp-line); font-size: 14px; line-height: 1.6; color: var(--cp-muted); }
+.note { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--cp-muted); }
+.stack { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.line { height: 6px; border-radius: 3px; background: var(--cp-line); }
+.tiny { display: block; margin-top: 6px; font-size: 11px; line-height: 1.4; color: var(--cp-muted); }
+
+/* ── web design: conversion chart ── */
+.chartHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.legend { display: flex; gap: 16px; font-size: 13px; line-height: 1.6; color: var(--cp-body); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── mobile apps: code card ── */
+.codeBar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--cp-paper); border-bottom: 1px solid var(--cp-line); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.fileName { font-size: 13px; line-height: 1.6; color: var(--cp-body); }
+.pre { margin: 0; padding: 24px 20px 28px; overflow-x: auto; font-size: 13px; line-height: 1.75; color: var(--cp-body); }
+.pre code { font-family: inherit; }   /* one font per line keeps the line spacing even */
+.code .pre:focus-visible { outline-offset: -4px; }
+.kw { color: var(--cp-ink); font-weight: 700; }
+.ann { color: var(--cp-muted); }
+
+/* window dots: big on the code card, small on the app windows */
+.dots, .winBar { display: flex; align-items: center; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 9999px; background: #d6d3cc; }
+.winBar i { width: 8px; height: 8px; border-radius: 50%; background: var(--cp-line); }
+
+/* ── branding: brand board ── */
+.logoPanel {
+  position: relative; height: 176px; border-radius: 14px; background: var(--cp-ink);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+.wordmark { font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--cp-paper); }
+.logoLabel {
+  position: absolute; left: 14px; bottom: 10px;
+  font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint);
+}
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.swatch { height: 52px; border-radius: 10px; box-sizing: border-box; }
+.boardRow { display: flex; gap: 12px; }
+.tile { flex: 1 1 0; box-sizing: border-box; border-radius: 14px; background: var(--cp-paper); border: 1px solid var(--cp-line); }
+.typeTile { padding: 14px; }
+.aa { display: block; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--cp-ink); }
+.cardTile { display: flex; align-items: center; justify-content: center; }
+.bizCard {
+  width: 120px; height: 72px; box-sizing: border-box; padding: 10px; border-radius: 6px;
+  background: var(--cp-surface); box-shadow: 0 10px 20px -10px rgba(20, 19, 18, 0.4); transform: rotate(-6deg);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* ── SEO: local search result ── */
+.search {
+  height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 9999px;
+  border: 1px solid var(--cp-line); background: var(--cp-paper);
+  display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--cp-ink);
+}
+.mapCard { border-radius: 14px; border: 1px solid var(--cp-line); overflow: hidden; }
+.map { position: relative; height: 112px; background: #edebe6; }
+.map svg { position: absolute; }
+.listing { padding: 12px 14px; background: var(--cp-surface); display: flex; align-items: center; gap: 12px; }
+.rank {
+  flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: var(--cp-ink); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.bizName { display: block; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--cp-ink); }
+.bizMeta { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--cp-muted); }
+.organic { display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 0; }
+.url { display: block; font-size: 12px; line-height: 1.4; color: var(--cp-muted); }
+.resultTitle { display: block; margin-top: 2px; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--cp-ink); }
+.nextResult { padding-top: 10px; border-top: 1px solid var(--cp-line); }
+
+/* ── UI/UX and social: app window ── */
+.window { border-radius: 14px; border: 1px solid var(--cp-line); background: var(--cp-paper); overflow: hidden; }
+.winBar { padding: 10px 14px; border-bottom: 1px solid var(--cp-line); background: var(--cp-surface); }
+.winTitle { margin-left: 8px; font-size: 12px; line-height: 1.4; font-weight: 600; color: var(--cp-muted); }
+
+.flow { display: flex; align-items: center; gap: 10px; padding: 20px 16px 8px; }
+.screen {
+  flex: 1 1 0; height: 230px; box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--cp-surface);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wire { border: 1px dashed var(--cp-faint); }
+.proto { border: 1px solid var(--cp-line); box-shadow: 0 12px 28px -16px rgba(20, 19, 18, 0.35); }
+.protoTitle { font-size: 13px; line-height: 1.3; font-weight: 700; color: var(--cp-ink); }
+.summary {
+  height: 60px; box-sizing: border-box; padding: 8px; border-radius: 6px; background: var(--cp-ink);
+  display: flex; align-items: flex-end; font-size: 10px; line-height: 1.3; font-weight: 600; color: #fff;
+}
+.field {
+  height: 26px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; border: 1px solid var(--cp-line);
+  display: flex; align-items: center; font-size: 10px; color: var(--cp-muted);
+}
+.pay {
+  position: relative; margin-top: auto; height: 28px; border-radius: 6px; background: var(--cp-ink);
+  display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff;
+}
+.pay svg { position: absolute; right: 10px; bottom: -8px; }
+.flowLabels { display: flex; gap: 38px; padding: 0 16px 16px; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--cp-muted); }
+.flowLabels span { flex: 1 1 0; }
+
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 16px 16px 8px; }
+.day {
+  padding: 8px 0; border-radius: 8px; background: var(--cp-surface); border: 1px solid var(--cp-line);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.selected { border-color: var(--cp-ink); }
+.dayLetter { font-size: 11px; line-height: 1.2; color: var(--cp-muted); }
+.dayNum { font-size: 14px; line-height: 1.2; font-weight: 700; color: var(--cp-ink); }
+.mark { width: 16px; height: 5px; border-radius: 3px; }
+.marked { background: var(--cp-ink); }
+.post {
+  margin: 8px 16px 16px; padding: 12px; border-radius: 10px; background: var(--cp-surface); border: 1px solid var(--cp-line);
+  box-shadow: 0 12px 28px -16px rgba(20, 19, 18, 0.35); display: flex; flex-direction: column; gap: 10px;
+}
+.postHead { display: flex; align-items: center; gap: 8px; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--cp-ink); flex-shrink: 0; }
+.postName { font-size: 12px; line-height: 1.3; font-weight: 700; color: var(--cp-ink); }
+.network { margin-left: auto; font-size: 11px; line-height: 1.3; color: var(--cp-muted); }
+.postImage {
+  height: 110px; box-sizing: border-box; padding: 12px; border-radius: 6px; background: var(--cp-ink);
+  display: flex; align-items: flex-end; font-size: 15px; line-height: 1.2; font-weight: 700; color: #fff;
+}
+.postLines { display: flex; flex-direction: column; gap: 6px; }
+.postLines div { height: 8px; border-radius: 3px; background: var(--cp-line); }
+.status { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.4; font-weight: 600; color: var(--cp-body); }

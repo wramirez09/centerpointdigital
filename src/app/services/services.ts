@@ -9,13 +9,14 @@ export interface Service {
   sub:       string     // one-liner on the home page list
   title:     string[]   // hero title lines; the last one is amber
   intro:     string
-  bestFor:   string[]
+  bestFor:   string[]   // with stack: shown under the overview when listsInOverview is set
   overview:  { sidebar: string; heading: string; body: string[] }
   offerings: ServiceOffering[]
   process:   ServiceStep[]
   stack:     string[]
   workSlugs: string[]   // related projects from /work
   faqs:      ServiceFaq[]
+  listsInOverview?: boolean   // the hero shows an illustration (HeroVisual.tsx); other pages hide the lists
 }
 
 const SERVICES: Service[] = [
@@ -50,6 +51,7 @@ const SERVICES: Service[] = [
       { period: 'Week 5',   title: 'Launch',        body: 'QA across devices, SEO setup, analytics, and go-live — plus a walkthrough so your team can run it.' },
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Sanity CMS', 'Stripe', 'Vercel', 'Cloudflare', 'AWS'],
+    listsInOverview: true,
     workSlugs: ['notedoctor-ai', 'one-stop', 'spotless-carwash'],
     faqs: [
       { q: 'How long does a website take?', a: 'Most small-business sites launch in four to six weeks. Larger sites with custom integrations or lots of content take longer, and we’ll give you a firm timeline after discovery.' },
