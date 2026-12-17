@@ -10,7 +10,7 @@ import s from './contact.module.css';
 
 export const metadata = pageMeta({
   title: 'Contact | Book a Free 30-Minute Call | CenterPoint Digital',
-  description: 'Tell us what you’re building. Book a free 30-minute discovery call with CenterPoint Digital, or call (773) 780-0098. We reply within one business day.',
+  description: 'Tell us what you’re building. Book a free 30-minute discovery call with CenterPoint Digital, or call (773) 824-6098. We reply within one business day.',
   path: '/contact',
 });
 
