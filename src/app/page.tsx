@@ -182,13 +182,18 @@ export default function HomePage() {
             <figure className={`${s.browser} cp-par-far`}>
               <div className={s.browserBar} aria-hidden="true">
                 <i /><i /><i />
-                <span>Spotless Carwash · Wash packages</span>
+                <span>1 Stop Property Maintenance · Homepage</span>
               </div>
-              <Image src="/images/projects/spotless/packages.webp" width={1500} height={885} priority
-                sizes="(max-width: 1000px) 100vw, 560px" alt="Spotless Carwash wash packages page, designed and built by CenterPoint" />
+              <Image src="/images/projects/oneStop/hero-2026.webp" width={1600} height={900} priority
+                sizes="(max-width: 1000px) 100vw, 560px" alt="1 Stop Property Maintenance homepage, designed and built by CenterPoint" />
             </figure>
-            <Image src="/images/projects/spotless/mobile-home-phone.webp" width={472} height={988} className={`${s.phone} cp-par-near`}
-              sizes="150px" alt="Spotless Carwash website on a phone" />
+            {/* The same site on a phone: a capture of its mobile layout, so it repeats the picture above for screen readers. */}
+            <div className={`${s.phone} cp-par-near`} aria-hidden="true">
+              <div className={s.phoneScreen}>
+                <Image src="/images/projects/oneStop/mobile-home-2026.webp" width={780} height={1656} sizes="138px" alt="" />
+                <span className={s.phoneNotch} />
+              </div>
+            </div>
           </div>
         </div>
       </section>

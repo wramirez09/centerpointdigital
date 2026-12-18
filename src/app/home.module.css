@@ -17,7 +17,7 @@
 }
 .trust li { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.6; color: var(--cp-body); }
 
-.heroArt { flex: 1 1 460px; min-width: 0; position: relative; }
+.heroArt { flex: 1 1 460px; min-width: 0; position: relative; padding-bottom: 80px; }
 .browser {
   margin: 0; overflow: hidden; background: var(--cp-surface);
   border: 1px solid var(--cp-line); border-radius: 22px; box-shadow: var(--cp-shadow);
@@ -29,11 +29,28 @@
   font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--cp-body);
 }
 .browser img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 826; object-fit: cover; object-position: center top; }
+/* The phone overlaps the browser's lower-left corner and sits in .heroArt's bottom padding. */
 .phone {
-  position: absolute; left: -32px; bottom: -56px; width: 150px; height: auto;
+  position: absolute; z-index: 2; left: -40px; bottom: 0; width: 150px; box-sizing: border-box; padding: 6px;
+  aspect-ratio: 9 / 19.5; border-radius: 28px; background: #141312;
   filter: drop-shadow(0 24px 32px rgba(20, 19, 18, 0.35));
 }
+.phoneScreen { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #0E1013; }
+/* The capture starts below the notch, as a page does under a phone's status bar. */
+.phoneScreen img {
+  position: absolute; top: 20px; left: 0; display: block; width: 100%; height: calc(100% - 20px);
+  object-fit: cover; object-position: center top;
+}
+.phoneNotch {
+  position: absolute; top: 6px; left: 50%; width: 44px; height: 12px; margin-left: -22px;
+  border-radius: 9999px; background: #141312;
+}
+/* Below 1144px the hero stacks, and the browser is full width: keep the phone inside the edge. */
+@media (max-width: 1143px) {
+  .phone { left: 0; }
+}
 @media (max-width: 900px) {
+  .heroArt { padding-bottom: 0; }
   .phone { display: none; }
 }
 
