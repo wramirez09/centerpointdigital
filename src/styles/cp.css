@@ -397,8 +397,10 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 @keyframes cp-ch { 0%, 74.99% { opacity: 0; } 75%, 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* <main> remounts on every navigation (SiteShell keys it), so client-side moves fade in too. */
-  .cp-page { animation: cp-page-in 0.55s var(--cp-ease) both; }
+  /* <main> remounts on every navigation (SiteShell keys it), so client-side moves fade in too.
+     'backwards', not 'both': once it ends, <main> must carry no transform, or it becomes the box
+     that position: fixed children (like the lightbox) are placed in. */
+  .cp-page { animation: cp-page-in 0.55s var(--cp-ease) backwards; }
   ::view-transition-old(root) { animation: cp-vt-out 0.22s ease both; }
   ::view-transition-new(root) { animation: cp-vt-in 0.45s var(--cp-ease) both; }
 

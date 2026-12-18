@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import styles from './centerpointProject.module.css';
 
@@ -45,9 +46,12 @@ export default function Lightbox({ items, index, onClose, onStep }: {
   }, [index, onClose, onStep]);
 
   const current = index === null ? null : items[index];
-  if (!current) return null;
+  if (!current || typeof document === 'undefined') return null;
 
-  return (
+  // Rendered at the page root (SiteShell's #top), outside <main>. A transform on any ancestor (the
+  // page entry animation, scroll reveals, parallax) pins a position: fixed layer to that ancestor
+  // instead of the window, which left the image far down the page, out of view.
+  return createPortal(
     <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={current.label} onClick={onClose}>
       <button type="button" className={styles.lightboxClose} onClick={onClose} aria-label="Close" autoFocus>×</button>
       {items.length > 1 && (
@@ -77,6 +81,7 @@ export default function Lightbox({ items, index, onClose, onStep }: {
           {items.length > 1 && <span>{index! + 1} / {items.length}</span>}
         </figcaption>
       </figure>
-    </div>
+    </div>,
+    document.getElementById('top') ?? document.body,
   );
 }
