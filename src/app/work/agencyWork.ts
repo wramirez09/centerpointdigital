@@ -1,6 +1,31 @@
 // Earlier agency work, as published on Behance (behance.net/wramirez09).
 // Covers are the full-size project covers Behance serves (the 2013–2015 ones only exist at 404×316);
 // gallery images are each project's body images at their source size, in Behance's order.
+// Each project's details from Behance (credits, tags, tools, description…) are in
+// agencyWork.behance.json, written by scripts/behance-sync.mjs; agencyDetails.ts joins them to this
+// list for server components, so the browser's copy of this list stays small.
+
+/** A project's details from Behance, written by scripts/behance-sync.mjs. Text is as written on Behance. */
+export interface BehanceDetails {
+  id:           number
+  url:          string
+  name:         string
+  publishedOn?: string   // YYYY-MM-DD
+  fields:       string[]
+  tags:         string[]
+  tools:        string[]
+  description?: string
+  /** "Label: value" lines from the project text, in order: Agency, Client, Brand, Role, Description… */
+  credits:      { label: string; value: string }[]
+  /** Everyone credited as an owner on Behance, Will included. */
+  owners:       { name: string; username?: string }[]
+  /** Behance's license code, e.g. 'no-use', 'cc by-nc-nd'. */
+  license?:     string
+  stats?:       { views?: number; appreciations?: number; comments?: number }
+  cover?:       { src: string; width: number; height: number }
+  /** Images (spacers left out) and any other text, in Behance's order. */
+  blocks:       ({ type: 'image'; src: string; width: number; height: number; caption?: string } | { type: 'text'; text: string })[]
+}
 
 export interface AgencyWork {
   slug:       string
@@ -12,6 +37,8 @@ export interface AgencyWork {
   behanceUrl: string
   /** Project images after the cover, shown in this project's lightbox. */
   gallery?:   { src: string; width: number; height: number }[]
+  /** Set by agencyDetails.ts once the project has been synced from Behance. */
+  behance?:   BehanceDetails
 }
 
 export const AGENCY_WORK: AgencyWork[] = [

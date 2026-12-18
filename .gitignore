@@ -1,3 +1,7 @@
 node_modules
 .next
 .DS_Store
+
+# Behance sync (scripts/behance-sync.mjs)
+.env.behance
+.behance-cache/

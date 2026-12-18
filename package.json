@@ -9,7 +9,8 @@
     "lint": "next lint",
     "pages:build": "npx @cloudflare/next-on-pages",
     "preview": "npm run pages:build && wrangler pages dev",
-    "deploy": "npm run pages:build && wrangler pages deploy"
+    "deploy": "npm run pages:build && wrangler pages deploy",
+    "behance:sync": "node --env-file-if-exists=.env.behance scripts/behance-sync.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
