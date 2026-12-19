@@ -263,9 +263,8 @@ body:has(.cp-root) { background: var(--cp-paper); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px;
 }
 .cp-logos img { display: block; max-width: none; filter: brightness(0); opacity: 0.62; }
-/* Hover: the logo goes full black (and lifts, motion allowed) while the others step back. */
+/* Hover: the logo fades from gray to full black. Nothing moves or resizes. */
 .cp-logos img:hover { opacity: 1; }
-.cp-logos:has(img:hover) img:not(:hover) { opacity: 0.3; }
 
 /* A link stretched over its whole card: the card is clickable, the link name stays short. */
 .cp-card-link, .cp-pcard { position: relative; }
@@ -396,6 +395,8 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 @keyframes cp-par-back { from { translate: 0 0; } to { translate: 0 -24px; } }
 @keyframes cp-par-front { from { translate: 0 0; } to { translate: 0 -130px; } }
 @keyframes cp-par-shot { from { scale: 1.08; translate: 0 0; } to { scale: 1.08; translate: 0 -4%; } }
+@keyframes cp-par-card-img { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes cp-par-card-body { from { translate: 0 16px; } to { translate: 0 -16px; } }
 /* Typed tail: a phrase is on for the first quarter of the 16s cycle, a letter for the last quarter of its own. */
 @keyframes cp-ph { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
 @keyframes cp-ch { 0%, 74.99% { opacity: 0; } 75%, 100% { opacity: 1; } }
@@ -415,8 +416,7 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   .cp-arrow svg { transition: transform 0.2s ease; }
   .cp-arrow:hover svg { transform: translateX(3px); }
   .cp-ul { transition: background-size 0.25s ease; }
-  .cp-logos img { transition: opacity 0.2s ease, transform 0.2s var(--cp-ease); }
-  .cp-logos img:hover { transform: translateY(-2px) scale(1.06); }
+  .cp-logos img { transition: opacity 0.2s ease; }
   .cp-ph { animation: cp-ph 16s linear infinite both; }
   .cp-ch { animation: cp-ch 16s linear infinite both; }
 
@@ -442,6 +442,11 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
     .cp-par-back { animation-name: cp-par-back; }
     .cp-par-front { animation-name: cp-par-front; }
     .cp-par-shot { animation-name: cp-par-shot; transform-origin: center top; }
+    /* Homepage project cards: while a card crosses the screen its screenshot drifts down inside
+       it and the text panel rises, so the two move against each other. The card and its image
+       frame clip rather than hide, so neither is a scroll container and view() tracks the page. */
+    .cp-par-card-img { scale: 1.12; animation: cp-par-card-img linear both; animation-timeline: view(); animation-range: cover; }
+    .cp-par-card-body { animation: cp-par-card-body linear both; animation-timeline: view(); animation-range: cover; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -45,9 +45,9 @@ const TILES = [
 ];
 
 const WORK = [
-  { slug: 'spotless-carwash', span: 'cp-w-7', aspect: '16 / 9', position: 'left top', meta: 'Next.js, Sanity, Stripe' },
-  { slug: 'sterling-foster', span: 'cp-w-5', aspect: '4 / 3', position: 'center top', meta: 'Static site, Cloudflare Pages' },
-  { slug: 'one-stop', span: 'cp-w-5', aspect: '4 / 3', position: 'center center', meta: 'Next.js, Tailwind CSS', img: '/images/projects/oneStop/home-redesign.webp' },
+  { slug: 'spotless-carwash', span: 'cp-w-7', position: 'left top', meta: 'Next.js, Sanity, Stripe' },
+  { slug: 'sterling-foster', span: 'cp-w-5', position: 'center top', meta: 'Static site, Cloudflare Pages' },
+  { slug: 'one-stop', span: 'cp-w-5', position: 'center center', meta: 'Next.js, Tailwind CSS', img: '/images/projects/oneStop/home-redesign.webp' },
 ];
 
 // The featured case study's two stats on this page (the case study itself lists five).
@@ -56,7 +56,7 @@ const FEATURED_STATS = [
   { num: 'API', lbl: 'public REST API and MCP server on the same engine' },
 ];
 
-// Earlier agency work shown as thumbnails on the "Before CenterPoint" card.
+// Earlier agency work shown as thumbnails on the agency card.
 const ARCHIVE_THUMBS = [
   'unitedhealthcare-microsite',
   'high-fidelity-prototypes-slimjim-com',
@@ -67,9 +67,9 @@ const ARCHIVE_THUMBS = [
 ];
 
 const ARCHIVE = [
-  ['UnitedHealthcare Microsite', '2015'],
-  ['SlimJim.com prototypes', '2015'],
-  ['Prep4Love Microsite', '2016'],
+  ['UnitedHealthcare', '2015'],
+  ['Slim Jim', '2015'],
+  ['Prep4Love', '2016'],
   ['Blackbook Studio', '2018'],
 ];
 
@@ -114,37 +114,30 @@ const STRUCTURED_DATA = {
   },
 };
 
-function WorkCard({ p, span, aspect, position, meta, img }: { p: Project; span: string; aspect: string; position: string; meta: string; img?: string }) {
-  const result = p.results?.[0];
-  const unit = result?.num.match(/^(\d+)(wk)$/);
+// The screenshot fills the card and a white panel with the year, stack and name floats over it;
+// on scroll the two drift against each other. The whole card is the link, named by its title.
+function WorkCard({ p, span, position, meta, img }: { p: Project; span: string; position: string; meta: string; img?: string }) {
+  const id = `work-${p.slug}`;
   return (
-    <article className={`${span} cp-pcard cp-lift cp-zoom cp-reveal`}>
-      <div className="cp-pcard-media cp-par" style={{ aspectRatio: aspect }}>
-        <Image src={img ?? p.imgSrc!} alt={p.imgLabel} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
+    <Link href={`/work/${p.slug}`} className={`${span} ${s.workCard} cp-lift cp-zoom cp-reveal`}
+      aria-labelledby={`${id}-title`} aria-describedby={`${id}-meta`}>
+      <div className={s.workCardMedia}>
+        <Image src={img ?? p.imgSrc!} alt={p.imgLabel} fill className="cp-par-card-img"
+          sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
           style={{ objectFit: 'cover', objectPosition: position }} />
       </div>
-      <div className="cp-pcard-body">
-        <p className="cp-meta">{p.year} · {meta}</p>
-        <h3 className="cp-h3" style={{ marginTop: 8 }}>
-          <Link href={`/work/${p.slug}`} className="cp-stretch">{p.name}</Link>
-        </h3>
-        <p className="cp-p">{p.desc}</p>
-        {result && (
-          <div style={{ marginTop: 'auto', paddingTop: 20 }}>
-            <p className={s.metric}>
-              <b>{unit ? <>{unit[1]}<span className="cp-unit">{unit[2]}</span></> : result.num}</b>
-              <span>{result.lbl}</span>
-            </p>
-          </div>
-        )}
+      <div className={`${s.workCardPanel} cp-par-card-body`}>
+        <p id={`${id}-meta`} className="cp-meta">{p.year} · {meta}</p>
+        <h3 id={`${id}-title`} className="cp-h3" style={{ marginTop: 2 }}>{p.name}</h3>
       </div>
-    </article>
+    </Link>
   );
 }
 
 export default function HomePage() {
   const ai = service('ai-rag-applications');
   const featured = project('notedoctor-prior-auth');
+  const featuredApp = featured.featuredLink!.href;   // the live app, not the case study
   const quoteBig = project('one-stop').testimonial!;
   const quoteSmall = featured.testimonial!;
 
@@ -318,10 +311,12 @@ export default function HomePage() {
               <div className="cp-feature-body">
                 <div className="cp-pcard-tags">
                   <span className="cp-tag">{featured.tag}</span>
-                  <span className="cp-meta">{featured.year} · Featured case study</span>
+                  <span className="cp-meta">Latest Featured Project</span>
                 </div>
                 <h3 className="cp-h3-card" style={{ marginTop: 24 }}>
-                  <Link href={`/work/${featured.slug}`} className="cp-stretch">NoteDoctor.AI —<br />Prior Auth Engine</Link>
+                  <a href={featuredApp} target="_blank" rel="noopener" className="cp-stretch">
+                    NoteDoctor.AI —<br />Prior Auth Engine<span className="cp-sr"> (opens in a new tab)</span>
+                  </a>
                 </h3>
                 <p className="cp-p" style={{ marginTop: 16 }}>{featured.desc}</p>
                 <div className={s.featuredStats}>
@@ -333,15 +328,14 @@ export default function HomePage() {
                   ))}
                 </div>
                 <span className={`cp-link ${s.tileLink}`} style={{ marginTop: 'auto', paddingTop: 28 }} aria-hidden="true">
-                  Read the case study <Arrow />
+                  Learn more <Arrow />
                 </span>
               </div>
             </article>
             {WORK.map((w) => <WorkCard key={w.slug} p={project(w.slug)} {...w} />)}
             <div className={`cp-w-7 cp-card-link cp-lift cp-zoom cp-arrow cp-reveal ${s.archive}`}>
-              <p className="cp-eyebrow cp-eyebrow-dark">Before CenterPoint</p>
-              <h3 className="cp-h3-xl" style={{ marginTop: 16 }}>Earlier work for agencies and their clients.</h3>
-              <p className="cp-p" style={{ marginTop: 12, color: 'var(--cp-dark-body)' }}>Microsites, prototypes and campaign builds, published on Behance.</p>
+              <h3 className="cp-h3-xl">Earlier work for agencies and their clients.</h3>
+              <p className="cp-p" style={{ marginTop: 12, color: 'var(--cp-dark-body)' }}>Microsites, prototypes and campaign builds, from 2015 to 2018.</p>
               <div className={s.archiveThumbs}>
                 {ARCHIVE_THUMBS.map((name) => (
                   <div key={name} className={s.archiveThumb}>

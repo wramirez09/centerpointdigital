@@ -96,9 +96,21 @@
 
 /* ── work bento ── */
 .featured { box-shadow: var(--cp-shadow); }
-.metric { padding-top: 16px; border-top: 1px solid var(--cp-line); display: flex; align-items: baseline; gap: 10px; }
-.metric b { font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
-.metric > span { font-size: 14px; line-height: 1.5; color: var(--cp-body); }
+/* Project cards: the screenshot fills the card and a white panel with the year, stack and name
+   floats over it, lifted off the bottom edge. Both clip, not hide: neither may be a scroll
+   container, so the image's and the panel's view() timelines track the page. */
+.workCard {
+  position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-height: 560px; padding: 16px;
+  overflow: hidden; overflow: clip; background: var(--cp-paper); border: 1px solid var(--cp-line); border-radius: 18px;
+  color: var(--cp-ink); text-decoration: none;
+}
+a.workCard:focus-visible { border-radius: 18px; }
+.workCardMedia { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: var(--cp-paper); }
+.workCardPanel {
+  position: relative; z-index: 1; margin-top: auto; margin-bottom: 48px; padding: 14px 20px;
+  display: flex; flex-direction: column; background: var(--cp-surface); border: 1px solid var(--cp-line);
+  border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(20, 19, 18, 0.35);
+}
 .featuredStats { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--cp-line); display: flex; flex-wrap: wrap; gap: 24px; }
 .featuredStats > div { flex: 1 1 140px; }
 .featuredStats b { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
@@ -157,7 +169,9 @@
 .process { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 80px; }
 .process > div { flex: 1 1 380px; }
 .steps { flex: 1 1 560px; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--cp-line); }
-.steps li { padding: 32px 0; border-top: 1px solid var(--cp-line); }
+/* Hover: the step's row takes a faint warm fill. A color change, so it runs with reduced motion too. */
+.steps li { padding: 32px 20px; border-top: 1px solid var(--cp-line); transition: background-color 0.4s var(--cp-ease); }
+.steps li:hover { background: #f0eee9; }
 .stepHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .when { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--cp-body); }
 .steps h3 { margin-top: 12px; }
@@ -186,6 +200,3 @@
 @media (max-width: 640px) {
   .consultAside, .consultForm { padding: 32px 24px; }
 }
-
-/* Small units need the darker gray to keep 4.5:1 contrast. */
-.metric b :global(.cp-unit) { color: var(--cp-muted); }
