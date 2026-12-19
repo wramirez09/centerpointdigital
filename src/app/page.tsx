@@ -179,16 +179,16 @@ export default function HomePage() {
             </ul>
           </div>
           <div className={s.heroArt}>
-            <figure className={`${s.browser} cp-par-far`}>
+            <figure className={`${s.browser} cp-par-back`}>
               <div className={s.browserBar} aria-hidden="true">
                 <i /><i /><i />
                 <span>1 Stop Property Maintenance · Homepage</span>
               </div>
-              <Image src="/images/projects/oneStop/hero-2026.webp" width={1600} height={900} priority
+              <Image src="/images/projects/oneStop/hero-2026.webp" width={1600} height={900} priority className="cp-par-shot"
                 sizes="(max-width: 1000px) 100vw, 560px" alt="1 Stop Property Maintenance homepage, designed and built by CenterPoint" />
             </figure>
             {/* The same site on a phone: a capture of its mobile layout, so it repeats the picture above for screen readers. */}
-            <div className={`${s.phone} cp-par-near`} aria-hidden="true">
+            <div className={`${s.phone} cp-par-front`} aria-hidden="true">
               <div className={s.phoneScreen}>
                 <Image src="/images/projects/oneStop/mobile-home-2026.webp" width={780} height={1656} sizes="138px" alt="" />
                 <span className={s.phoneNotch} />

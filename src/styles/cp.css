@@ -263,6 +263,7 @@ body:has(.cp-root) { background: var(--cp-paper); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px;
 }
 .cp-logos img { display: block; max-width: none; filter: brightness(0); opacity: 0.62; }
+.cp-logos img:hover { opacity: 1; }
 
 /* A link stretched over its whole card: the card is clickable, the link name stays short. */
 .cp-card-link, .cp-pcard { position: relative; }
@@ -390,8 +391,9 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 @keyframes cp-vt-out { to { opacity: 0; } }
 @keyframes cp-vt-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes cp-par-img { from { translate: 0 -4%; } to { translate: 0 4%; } }
-@keyframes cp-par-near { to { translate: 0 -96px; } }
-@keyframes cp-par-far { to { translate: 0 -28px; } }
+@keyframes cp-par-back { from { translate: 0 0; } to { translate: 0 -24px; } }
+@keyframes cp-par-front { from { translate: 0 0; } to { translate: 0 -130px; } }
+@keyframes cp-par-shot { from { scale: 1.08; translate: 0 0; } to { scale: 1.08; translate: 0 -4%; } }
 /* Typed tail: a phrase is on for the first quarter of the 16s cycle, a letter for the last quarter of its own. */
 @keyframes cp-ph { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
 @keyframes cp-ch { 0%, 74.99% { opacity: 0; } 75%, 100% { opacity: 1; } }
@@ -411,6 +413,7 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   .cp-arrow svg { transition: transform 0.2s ease; }
   .cp-arrow:hover svg { transform: translateX(3px); }
   .cp-ul { transition: background-size 0.25s ease; }
+  .cp-logos img { transition: opacity 0.2s ease; }
   .cp-ph { animation: cp-ph 16s linear infinite both; }
   .cp-ch { animation: cp-ch 16s linear infinite both; }
 
@@ -430,10 +433,12 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
       animation-timeline: --cp-par;
       animation-range: cover 0% cover 100%;
     }
-    /* Hero layers: the phone (nearer) moves faster than the browser behind it. */
-    .cp-par-near, .cp-par-far { animation: linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
-    .cp-par-near { animation-name: cp-par-near; }
-    .cp-par-far { animation-name: cp-par-far; }
+    /* Hero layers, over the page's first 800px of scroll: the browser drifts up a little, its
+       screenshot slides up inside the frame, and the phone in front rises fastest. */
+    .cp-par-back, .cp-par-front, .cp-par-shot { animation: linear both; animation-timeline: scroll(root); animation-range: 0 800px; }
+    .cp-par-back { animation-name: cp-par-back; }
+    .cp-par-front { animation-name: cp-par-front; }
+    .cp-par-shot { animation-name: cp-par-shot; transform-origin: center top; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
