@@ -18,6 +18,15 @@ export function Check({ className = 'cp-check', size = 16 }: { className?: strin
   );
 }
 
+export function ChevronDown() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 4.5l3 3 3-3" />
+    </svg>
+  );
+}
+
 export function Clock() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"

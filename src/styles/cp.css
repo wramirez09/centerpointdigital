@@ -329,6 +329,23 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
 .cp-navlinks a { padding: 12px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--cp-body); text-decoration: none; }
 .cp-navlinks a:hover, .cp-navlinks a[aria-current] { color: var(--cp-ink); }
 .cp-navlinks a[aria-current] { font-weight: 600; }
+/* Services dropdown: the service pages, shown on hover or keyboard focus. The trigger itself
+   stays a link to the home page's services section. */
+.cp-dd { position: relative; }
+.cp-navlinks .cp-dd-trigger { display: inline-flex; align-items: center; gap: 4px; }
+.cp-dd-menu {
+  position: absolute; top: 100%; left: 0; z-index: 40; min-width: 270px; box-sizing: border-box; padding: 8px;
+  background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 14px;
+  box-shadow: 0 24px 48px -24px rgba(20, 19, 18, 0.35);
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+}
+.cp-dd:hover .cp-dd-menu, .cp-dd:focus-within .cp-dd-menu { opacity: 1; visibility: visible; transform: none; }
+.cp-dd-menu ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cp-navlinks .cp-dd-menu a {
+  display: block; padding: 10px 12px; border-radius: 8px; line-height: 1.5; color: var(--cp-ink); white-space: nowrap;
+}
+.cp-navlinks .cp-dd-menu a:hover, .cp-navlinks .cp-dd-menu a:focus-visible { background: var(--cp-paper); }
+.cp-navlinks .cp-dd-menu a:focus-visible { outline-offset: 0; border-radius: 8px; }
 .cp-navphone {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px;
   font-size: 15px; font-weight: 600; color: var(--cp-ink); text-decoration: none; white-space: nowrap;
@@ -417,6 +434,7 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   .cp-arrow:hover svg { transform: translateX(3px); }
   .cp-ul { transition: background-size 0.25s ease; }
   .cp-logos img { transition: opacity 0.2s ease; }
+  .cp-dd-menu { transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; }
   .cp-ph { animation: cp-ph 16s linear infinite both; }
   .cp-ch { animation: cp-ch 16s linear infinite both; }
 
