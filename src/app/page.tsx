@@ -3,7 +3,7 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell/SiteShell';
 import AgencyLogos from '@/components/AgencyLogos/AgencyLogos';
 import ContactForm from '@/components/ContactForm/ContactForm';
-import { Arrow, Check, QuoteMark } from '@/components/Icons/Icons';
+import { Arrow, Check, Clock, QuoteMark } from '@/components/Icons/Icons';
 import TypedTail from '@/components/TypedTail/TypedTail';
 import { jsonLd, pageMeta } from '@/components/seo';
 import { SITE } from '@/components/site';
@@ -428,7 +428,7 @@ export default function HomePage() {
               <li key={st.n} className="cp-reveal">
                 <div className={s.stepHead}>
                   <span className="cp-num">Step {st.n}</span>
-                  <span className="cp-pill">{st.when}</span>
+                  <span className={s.when}><Clock />{st.when}</span>
                 </div>
                 <h3 className="cp-h3-lg">{st.title}</h3>
                 <p className="cp-p">{st.body}</p>

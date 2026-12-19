@@ -263,7 +263,9 @@ body:has(.cp-root) { background: var(--cp-paper); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px;
 }
 .cp-logos img { display: block; max-width: none; filter: brightness(0); opacity: 0.62; }
+/* Hover: the logo goes full black (and lifts, motion allowed) while the others step back. */
 .cp-logos img:hover { opacity: 1; }
+.cp-logos:has(img:hover) img:not(:hover) { opacity: 0.3; }
 
 /* A link stretched over its whole card: the card is clickable, the link name stays short. */
 .cp-card-link, .cp-pcard { position: relative; }
@@ -413,7 +415,8 @@ textarea.cp-input { height: auto; min-height: 112px; padding: 12px 14px; line-he
   .cp-arrow svg { transition: transform 0.2s ease; }
   .cp-arrow:hover svg { transform: translateX(3px); }
   .cp-ul { transition: background-size 0.25s ease; }
-  .cp-logos img { transition: opacity 0.2s ease; }
+  .cp-logos img { transition: opacity 0.2s ease, transform 0.2s var(--cp-ease); }
+  .cp-logos img:hover { transform: translateY(-2px) scale(1.06); }
   .cp-ph { animation: cp-ph 16s linear infinite both; }
   .cp-ch { animation: cp-ch 16s linear infinite both; }
 

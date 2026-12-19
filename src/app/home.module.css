@@ -159,6 +159,7 @@
 .steps { flex: 1 1 560px; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--cp-line); }
 .steps li { padding: 32px 0; border-top: 1px solid var(--cp-line); }
 .stepHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.when { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--cp-body); }
 .steps h3 { margin-top: 12px; }
 .steps :global(.cp-p) { font-size: 17px; }
 
