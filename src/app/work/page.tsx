@@ -113,7 +113,7 @@ export default function WorkPage() {
               <h2 id="agency-title" className="cp-h2">Previous agency work</h2>
             </div>
             <p className="cp-text" style={{ margin: 0, maxWidth: 440 }}>
-              Microsites, prototypes and campaign builds for agencies and their clients, as published on Behance.
+              Microsites, prototypes and campaign builds for agencies and their clients, from 2013 to 2018.
             </p>
           </div>
           <AgencyWork />
