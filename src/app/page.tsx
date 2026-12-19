@@ -3,11 +3,12 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell/SiteShell';
 import AgencyLogos from '@/components/AgencyLogos/AgencyLogos';
 import ContactForm from '@/components/ContactForm/ContactForm';
+import ParallaxCard from '@/components/ParallaxCard/ParallaxCard';
 import { Arrow, Check, Clock, QuoteMark } from '@/components/Icons/Icons';
 import TypedTail from '@/components/TypedTail/TypedTail';
 import { jsonLd, pageMeta } from '@/components/seo';
 import { SITE } from '@/components/site';
-import PROJECTS, { type Project } from './work/projects';
+import PROJECTS from './work/projects';
 import SERVICES from './services/services';
 import s from './home.module.css';
 
@@ -45,9 +46,9 @@ const TILES = [
 ];
 
 const WORK = [
-  { slug: 'spotless-carwash', span: 'cp-w-7', position: 'left top', meta: 'Next.js, Sanity, Stripe' },
-  { slug: 'sterling-foster', span: 'cp-w-5', position: 'center top', meta: 'Static site, Cloudflare Pages' },
-  { slug: 'one-stop', span: 'cp-w-5', position: 'center center', meta: 'Next.js, Tailwind CSS', img: '/images/projects/oneStop/home-redesign.webp' },
+  { slug: 'spotless-carwash', span: 'cp-w-7' },
+  { slug: 'sterling-foster', span: 'cp-w-5' },
+  { slug: 'one-stop', span: 'cp-w-5' },
 ];
 
 // The featured case study's two stats on this page (the case study itself lists five).
@@ -113,26 +114,6 @@ const STRUCTURED_DATA = {
     })),
   },
 };
-
-// The screenshot fills the card and a white panel with the year, stack and name floats over it;
-// on scroll the two drift against each other. The whole card is the link, named by its title.
-function WorkCard({ p, span, position, meta, img }: { p: Project; span: string; position: string; meta: string; img?: string }) {
-  const id = `work-${p.slug}`;
-  return (
-    <Link href={`/work/${p.slug}`} className={`${span} ${s.workCard} cp-lift cp-zoom cp-reveal`}
-      aria-labelledby={`${id}-title`} aria-describedby={`${id}-meta`}>
-      <div className={s.workCardMedia}>
-        <Image src={img ?? p.imgSrc!} alt={p.imgLabel} fill className="cp-par-card-img"
-          sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px"
-          style={{ objectFit: 'cover', objectPosition: position }} />
-      </div>
-      <div className={`${s.workCardPanel} cp-par-card-body`}>
-        <p id={`${id}-meta`} className="cp-meta">{p.year} · {meta}</p>
-        <h3 id={`${id}-title`} className="cp-h3" style={{ marginTop: 2 }}>{p.name}</h3>
-      </div>
-    </Link>
-  );
-}
 
 export default function HomePage() {
   const ai = service('ai-rag-applications');
@@ -332,7 +313,8 @@ export default function HomePage() {
                 </span>
               </div>
             </article>
-            {WORK.map((w) => <WorkCard key={w.slug} p={project(w.slug)} {...w} />)}
+            {WORK.map((w) => <ParallaxCard key={w.slug} p={project(w.slug)} span={w.span} idPrefix="work"
+              sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px" />)}
             <div className={`cp-w-7 cp-card-link cp-lift cp-zoom cp-arrow cp-reveal ${s.archive}`}>
               <h3 className="cp-h3-xl">Earlier work for agencies and their clients.</h3>
               <p className="cp-p" style={{ marginTop: 12, color: 'var(--cp-dark-body)' }}>Microsites, prototypes and campaign builds, from 2015 to 2018.</p>

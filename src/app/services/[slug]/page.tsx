@@ -4,11 +4,12 @@ import SiteShell from '@/components/SiteShell/SiteShell';
 import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import CtaBand from '@/components/CtaBand/CtaBand';
 import GlowGrid from '@/components/GlowGrid/GlowGrid';
-import ProjectCard from '@/components/ProjectCard/ProjectCard';
+import ParallaxCard from '@/components/ParallaxCard/ParallaxCard';
 import { Arrow, Check } from '@/components/Icons/Icons';
 import { pageMeta } from '@/components/seo';
 import SERVICES from '../services';
 import { HERO_VISUALS } from './HeroVisual';
+import ServiceIcon from '../ServiceIcon';
 import PROJECTS from '../../work/projects';
 import s from './service.module.css';
 
@@ -139,10 +140,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {work.map((p, i) => {
                 // One project takes the row; with three, the third does.
                 const full = work.length === 1 || (work.length === 3 && i === 2);
-                return full
-                  ? <ProjectCard key={p.slug} project={p} className="cp-w-12" aspect="21 / 9" showLists={false}
-                      useWide={work.length === 1} sizes="(max-width: 1000px) 100vw, 1160px" />
-                  : <ProjectCard key={p.slug} project={p} showLists={false} />;
+                return <ParallaxCard key={p.slug} p={p} span={full ? 'cp-w-12' : 'cp-w-6'} wide={work.length === 1}
+                  sizes={full ? '(max-width: 1000px) 100vw, 1160px' : '(max-width: 640px) 100vw, 580px'} />;
               })}
             </div>
           </div>
@@ -175,18 +174,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section aria-labelledby="other-title" className="cp-section">
         <div className="cp-container">
           <h2 id="other-title" className="cp-eyebrow">Other services</h2>
-          <ul className="cp-g3" style={{ marginTop: 24 }}>
+          <GlowGrid as="ul" className="cp-g3" style={{ marginTop: 24 }}>
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/services/${o.slug}`} className={`cp-card cp-lift cp-arrow ${s.other}`}>
-                  <span className="cp-num">{o.num}</span>
+                  <span className={s.icon} aria-hidden="true"><ServiceIcon slug={o.slug} /></span>
                   <b>{o.name}</b>
                   <span className={s.sub}>{o.sub}</span>
                   <span className={s.more}>Learn more <Arrow /></span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </GlowGrid>
         </div>
       </section>
 

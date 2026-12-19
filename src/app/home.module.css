@@ -96,21 +96,6 @@
 
 /* ── work bento ── */
 .featured { box-shadow: var(--cp-shadow); }
-/* Project cards: the screenshot fills the card and a white panel with the year, stack and name
-   floats over it, lifted off the bottom edge. Both clip, not hide: neither may be a scroll
-   container, so the image's and the panel's view() timelines track the page. */
-.workCard {
-  position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-height: 560px; padding: 16px;
-  overflow: hidden; overflow: clip; background: var(--cp-paper); border: 1px solid var(--cp-line); border-radius: 18px;
-  color: var(--cp-ink); text-decoration: none;
-}
-a.workCard:focus-visible { border-radius: 18px; }
-.workCardMedia { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: var(--cp-paper); }
-.workCardPanel {
-  position: relative; z-index: 1; margin-top: auto; margin-bottom: 48px; padding: 14px 20px;
-  display: flex; flex-direction: column; background: var(--cp-surface); border: 1px solid var(--cp-line);
-  border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(20, 19, 18, 0.35);
-}
 .featuredStats { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--cp-line); display: flex; flex-wrap: wrap; gap: 24px; }
 .featuredStats > div { flex: 1 1 140px; }
 .featuredStats b { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }

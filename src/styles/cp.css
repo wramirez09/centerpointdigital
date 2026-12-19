@@ -211,15 +211,16 @@ body:has(.cp-root) { background: var(--cp-paper); }
 
 /* ── surfaces ───────────────────────────────────────────── */
 .cp-card { background: var(--cp-surface); border: 1px solid var(--cp-line); border-radius: 18px; }
-/* A glow that follows the mouse across a grid's cards (GlowGrid sets --mx/--my on each card).
-   Light gray, to stay within the monochrome palette; only where there is a mouse to hover with. */
-.cp-glow > * { position: relative; isolation: isolate; }
-.cp-glow > *::before {
+/* A glow that follows the mouse across a grid's cards (GlowGrid sets --mx/--my on each card; in a
+   list the card is the <li>'s child, which inherits them). Light gray, to stay within the monochrome
+   palette; only where there is a mouse to hover with. */
+.cp-glow > :not(li), .cp-glow > li > * { position: relative; isolation: isolate; }
+.cp-glow > :not(li)::before, .cp-glow > li > *::before {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(20, 19, 18, 0.08), transparent 60%);
   opacity: 0; transition: opacity 0.3s ease;
 }
-@media (hover: hover) { .cp-glow:hover > *::before { opacity: 1; } }
+@media (hover: hover) { .cp-glow:hover > :not(li)::before, .cp-glow:hover > li > *::before { opacity: 1; } }
 .cp-card-paper { background: var(--cp-paper); border: 1px solid var(--cp-line); border-radius: 18px; }
 .cp-panel { background: var(--cp-panel); border: 1px solid var(--cp-panel-line); border-radius: 18px; color: #fff; }
 .cp-raised { box-shadow: var(--cp-shadow); }

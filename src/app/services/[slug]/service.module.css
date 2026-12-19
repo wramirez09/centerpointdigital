@@ -22,6 +22,10 @@
 .faqItem dd { margin: 8px 0 0; font-size: 16px; line-height: 1.65; color: var(--cp-body); }
 
 .other { display: flex; flex-direction: column; height: 100%; padding: 24px; color: var(--cp-ink); text-decoration: none; }
-.other b { margin-top: 8px; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.other b { margin-top: 16px; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
 .other .sub { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--cp-body); }
+.icon {
+  width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; background: var(--cp-paper);
+  border: 1px solid var(--cp-line); display: flex; align-items: center; justify-content: center; color: var(--cp-ink);
+}
 .more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 600; }

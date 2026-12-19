@@ -1,0 +1,16 @@
+/* Parallax project card (ParallaxCard.tsx). Both the card and its image frame clip rather than
+   hide: neither may be a scroll container, so the image's and the panel's view() timelines track
+   the page. */
+.card {
+  position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-height: 560px; padding: 16px;
+  overflow: hidden; overflow: clip; background: var(--cp-paper); border: 1px solid var(--cp-line); border-radius: 18px;
+  color: var(--cp-ink); text-decoration: none;
+}
+a.card:focus-visible { border-radius: 18px; }
+.media { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: var(--cp-paper); }
+/* The panel sits a little above the card's bottom edge. */
+.panel {
+  position: relative; z-index: 1; margin-top: auto; margin-bottom: 48px; padding: 14px 20px;
+  display: flex; flex-direction: column; background: var(--cp-surface); border: 1px solid var(--cp-line);
+  border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(20, 19, 18, 0.35);
+}
