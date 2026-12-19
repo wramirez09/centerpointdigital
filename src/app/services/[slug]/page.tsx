@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell/SiteShell';
 import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import CtaBand from '@/components/CtaBand/CtaBand';
+import GlowGrid from '@/components/GlowGrid/GlowGrid';
 import ProjectCard from '@/components/ProjectCard/ProjectCard';
 import { Arrow, Check } from '@/components/Icons/Icons';
 import { pageMeta } from '@/components/seo';
@@ -98,15 +99,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <h2 id="inc-title" className="cp-h2 cp-measure" style={{ marginBottom: 48 }}>
             Everything you need, <span className="cp-tail">handled by one team.</span>
           </h2>
-          <div className="cp-g3">
-            {offerings.map((o, i) => (
+          <GlowGrid className="cp-g3">
+            {offerings.map((o) => (
               <article key={o.title} className={`cp-card cp-reveal ${s.offer}`}>
-                <span className="cp-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="cp-h3">{o.title}</h3>
                 <p className="cp-p">{o.body}</p>
               </article>
             ))}
-          </div>
+          </GlowGrid>
         </div>
       </section>
 

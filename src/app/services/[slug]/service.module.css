@@ -13,7 +13,6 @@
 .ovLists { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--cp-line); }
 
 .offer { padding: 28px; }
-.offer h3 { margin-top: 24px; }
 
 .faq { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 80px; }
 .faq > div { flex: 0 1 380px; }

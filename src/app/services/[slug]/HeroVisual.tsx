@@ -33,13 +33,13 @@ function ConversionChart() {
         <line x1="20" y1="240" x2="500" y2="240" stroke={LINE} />
         <line x1="220" y1="34" x2="220" y2="240" stroke={FAINT} strokeDasharray="3 4" />
         <text x="228" y="44" fontSize="13" fontWeight="700" fill={BODY}>Launch</text>
-        <path d="M220 228 C 300 200, 360 140, 500 62 L 500 240 L 220 240 Z" fill={INK} fillOpacity="0.06" />
+        <path className={v.wArea} d="M220 228 C 300 200, 360 140, 500 62 L 500 240 L 220 240 Z" fill={INK} fillOpacity="0.06" />
         <path d="M20 230 C 80 224, 140 236, 220 228 C 300 232, 380 222, 500 226" fill="none" stroke={FAINT}
           strokeWidth="2.5" strokeDasharray="6 5" strokeLinecap="round" />
-        <path d="M20 230 C 80 224, 140 236, 220 228 C 300 200, 360 140, 500 62" fill="none" stroke={INK}
+        <path className={v.wLine} pathLength={1} d="M20 230 C 80 224, 140 236, 220 228 C 300 200, 360 140, 500 62" fill="none" stroke={INK}
           strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="500" cy="62" r="6" fill={INK} />
-        <circle cx="500" cy="62" r="12" fill={INK} fillOpacity="0.12" />
+        <circle className={v.wDot} cx="500" cy="62" r="6" fill={INK} />
+        <circle className={v.wHalo} cx="500" cy="62" r="12" fill={INK} fillOpacity="0.12" />
         <text x="20" y="270" fontSize="13" fill={MUTED}>Before</text>
         <text x="500" y="270" fontSize="13" fill={MUTED} textAnchor="end">After launch</text>
       </svg>
@@ -69,6 +69,7 @@ function CodeCard() {
           <Kw>super</Kw>{'.onCreate(state);\n    setContentView(R.layout.sign_in);\n\n'}
           {'    findViewById(R.id.sign_in)\n      .setOnClickListener(v ->\n        auth.signIn(email(), password())\n'}
           {'          .addOnSuccessListener(user ->\n            openHome(user)));\n  }\n}'}
+          <span className={v.caret} aria-hidden="true" />
         </code>
       </pre>
     </figure>
@@ -79,6 +80,7 @@ function CodeCard() {
 const NN_X = [40, 147, 253, 360];
 const NN_LAYERS = [[60, 113, 167, 220], [40, 90, 140, 190, 240], [40, 90, 140, 190, 240], [90, 140, 190]];
 const NN_PATH = [113, 90, 140, 140]; // the highlighted node in each layer
+const NN_D = NN_PATH.map((y, i) => `${i ? 'L' : 'M'}${NN_X[i]} ${y}`).join('');
 
 // Every node in layer i joined to every node in layer i + 1.
 const edges = (i: number) =>
@@ -91,16 +93,17 @@ function NeuralNet() {
       <svg viewBox="0 0 400 284" role="img" className={v.svg}
         aria-label="Illustrative neural network: input tokens pass through two hidden layers to an output, with one highlighted path through the network">
         {[0, 1, 2].map((i) => <path key={i} d={edges(i)} fill="none" stroke={LINE} strokeWidth="1" />)}
-        <path d={NN_PATH.map((y, i) => `${i ? 'L' : 'M'}${NN_X[i]} ${y}`).join('')} fill="none" stroke={INK}
+        <path className={v.aiPath} pathLength={1} d={NN_D} fill="none" stroke={INK}
           strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path className={v.aiPulse} pathLength={1} d={NN_D} fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         <g fill="#FFFFFF" stroke={FAINT} strokeWidth="1.5">
           {NN_LAYERS.flatMap((ys, i) => ys.filter((y) => y !== NN_PATH[i])
             .map((y) => <circle key={`${i}-${y}`} cx={NN_X[i]} cy={y} r="9" />))}
         </g>
-        <g fill={INK}>
+        <g className={v.aiOn} fill={INK}>
           {NN_PATH.map((y, i) => <circle key={i} cx={NN_X[i]} cy={y} r="9" />)}
         </g>
-        <circle cx="360" cy="140" r="16" fill={INK} fillOpacity="0.12" />
+        <circle className={v.halo} cx="360" cy="140" r="16" fill={INK} fillOpacity="0.12" />
         <text x="40" y="276" fontSize="13" fill={MUTED} textAnchor="middle">Input</text>
         <text x="200" y="276" fontSize="13" fill={MUTED} textAnchor="middle">Hidden layers</text>
         <text x="360" y="276" fontSize="13" fill={MUTED} textAnchor="middle">Output</text>
@@ -111,9 +114,9 @@ function NeuralNet() {
 }
 
 /* ── Branding & identity: a sample brand board ── */
-function LogoMark({ size, fill }: { size: number; fill: string }) {
+function LogoMark({ size, fill, className }: { size: number; fill: string; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 56 56">
+    <svg className={className} width={size} height={size} viewBox="0 0 56 56">
       <path d="M28 4a24 24 0 1 0 24 24H28z" fill={fill} />
       <rect x="32" y="4" width="20" height="20" rx="4" fill="#8C8981" />
     </svg>
@@ -132,7 +135,7 @@ function BrandBoard() {
     <aside aria-label="Brand identity system" className={`${v.panel} ${v.board}`}>
       <figure role="img" aria-label="A brand board: logo mark, color palette, typeface and business card" className={v.stack}>
         <div aria-hidden="true" className={v.logoPanel}>
-          <LogoMark size={56} fill="#F7F6F3" />
+          <LogoMark size={56} fill="#F7F6F3" className={v.logoIn} />
           <span className={v.wordmark}>Northline</span>
           <span className={v.logoLabel}>Primary logo</span>
         </div>
@@ -179,7 +182,7 @@ function SearchResult() {
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
           </svg>
-          plumber near me
+          <span className={v.query}>plumber near me</span>
         </div>
         <div aria-hidden="true" className={v.mapCard}>
           <div className={v.map}>
@@ -187,7 +190,7 @@ function SearchResult() {
               <path d="M0 70 L352 40 M120 0 L150 112 M250 0 L230 112 M0 20 L352 100" stroke="#FFFFFF" strokeWidth="7" fill="none" />
               <path d="M0 92 L352 70" stroke="#FFFFFF" strokeWidth="3" fill="none" />
             </svg>
-            <svg width="28" height="36" viewBox="0 0 28 36" style={{ left: 'calc(50% - 14px)', top: 26 }}>
+            <svg className={v.pinDrop} width="28" height="36" viewBox="0 0 28 36" style={{ left: 'calc(50% - 14px)', top: 26 }}>
               <path d={PIN} fill={INK} />
               <circle cx="14" cy="14" r="4.5" fill="#F7F6F3" />
             </svg>
@@ -199,7 +202,7 @@ function SearchResult() {
             <div style={{ flex: '1 1 auto' }}>
               <span className={v.bizName}>Your business</span>
               <span className={v.bizMeta}>
-                <svg width="64" height="12" viewBox="0 0 64 12" fill={INK}>{STARS.map((d) => <path key={d} d={d} />)}</svg>
+                <svg className={v.stars} width="64" height="12" viewBox="0 0 64 12" fill={INK}>{STARS.map((d) => <path key={d} d={d} />)}</svg>
                 Open now · Call · Directions
               </span>
             </div>
@@ -252,7 +255,7 @@ function WireframeToPrototype() {
               {bar(28, { marginTop: 'auto' })}
             </div>
             <svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke={MUTED} strokeWidth="1.8" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+              strokeLinejoin="round" aria-hidden="true" className={v.nudge} style={{ flexShrink: 0 }}>
               <path d="M2 7h10M8 3l4 4-4 4" />
             </svg>
             <div className={`${v.screen} ${v.proto}`}>
@@ -317,7 +320,7 @@ function ContentCalendar() {
               <div />
               <div style={{ width: '65%' }} />
             </div>
-            <div className={v.status}><Check size={14} />Approved · Scheduled Fri 9:00 AM</div>
+            <div className={v.status}><Check className={`cp-check ${v.tick}`} size={14} />Approved · Scheduled Fri 9:00 AM</div>
           </div>
         </div>
         <figcaption className={v.note}>A month of on-brand posts, approved by you and scheduled ahead.</figcaption>

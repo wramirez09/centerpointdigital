@@ -136,3 +136,87 @@
 .postLines { display: flex; flex-direction: column; gap: 6px; }
 .postLines div { height: 8px; border-radius: 3px; background: var(--cp-line); }
 .status { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.4; font-weight: 600; color: var(--cp-body); }
+
+/* ── motion: each illustration plays once as the page opens, and a few details keep moving.
+      Off for reduced motion, where the illustrations simply show in their final state. ── */
+.caret { display: inline-block; width: 7px; height: 15px; margin-left: 3px; vertical-align: -2px; background: var(--cp-ink); }
+.query { display: inline-block; }
+.aiPulse { stroke: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* web design: the line draws, the area under it fills, the end point pops and pulses */
+  .wLine { stroke-dasharray: 1; animation: draw 1.6s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .wArea { animation: fade 0.8s 1.3s ease both; }
+  .wDot { transform-box: fill-box; transform-origin: center; animation: pop 0.4s 1.8s cubic-bezier(0.2, 0.7, 0.2, 1.4) both; }
+  .wHalo { transform-box: fill-box; transform-origin: center; animation: haloWide 2.4s 2s ease-in-out infinite; }
+
+  /* mobile: the code types out line by line, then the caret blinks */
+  .code .pre { animation: typeDown 2.4s 0.3s steps(15, end) both; }
+  .caret { animation: blink 1s 2.7s steps(1, end) infinite; }
+
+  /* AI: the highlighted path draws, its nodes light up in turn, then a pulse runs along it */
+  .aiPath { stroke-dasharray: 1; animation: draw 1.4s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .aiPulse { stroke: #fff; stroke-dasharray: 0.06 0.94; animation: flow 2.4s 1.8s linear infinite both; }
+  .aiOn circle { transform-box: fill-box; transform-origin: center; animation: pop 0.45s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1.4) both; }
+  .aiOn circle:nth-child(2) { animation-delay: 0.6s; }
+  .aiOn circle:nth-child(3) { animation-delay: 1s; }
+  .aiOn circle:nth-child(4) { animation-delay: 1.4s; }
+  .halo { transform-box: fill-box; transform-origin: center; animation: halo 2.4s 1.8s ease-in-out infinite; }
+
+  /* branding: the mark spins in, the swatches rise in turn, the business card floats */
+  .logoIn { animation: spinIn 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .swatches > div { animation: riseSm 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .swatches > div:nth-child(1) { animation-delay: 0.6s; }
+  .swatches > div:nth-child(2) { animation-delay: 0.72s; }
+  .swatches > div:nth-child(3) { animation-delay: 0.84s; }
+  .swatches > div:nth-child(4) { animation-delay: 0.96s; }
+  .bizCard { animation: float 4s 1.2s ease-in-out infinite; }
+
+  /* SEO: the query types, the pin drops, the listing ranks first and its stars fill in */
+  .query { animation: typeAcross 1.1s 0.3s steps(15, end) both; }
+  .pinDrop { animation: drop 0.8s 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .rank { animation: pop 0.4s 2.1s cubic-bezier(0.2, 0.7, 0.2, 1.4) both; }
+  .stars path { transform-box: fill-box; transform-origin: center; animation: pop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1.4) both; }
+  .stars path:nth-child(1) { animation-delay: 2.3s; }
+  .stars path:nth-child(2) { animation-delay: 2.4s; }
+  .stars path:nth-child(3) { animation-delay: 2.5s; }
+  .stars path:nth-child(4) { animation-delay: 2.6s; }
+  .stars path:nth-child(5) { animation-delay: 2.7s; }
+
+  /* UI/UX: the prototype slides in, the arrow nudges, a cursor keeps clicking Pay now */
+  .proto { animation: slideIn 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .nudge { animation: nudge 1.6s ease-in-out infinite; }
+  .pay { animation: press 3.2s 1.3s ease infinite; }
+  .pay svg { animation: cursor 3.2s 1.3s ease infinite both; }
+
+  /* social: the post marks fill in day by day, the post rises, the approval tick lands */
+  .week .mark { animation: bar 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .week > div:nth-child(1) .mark { animation-delay: 0.3s; }
+  .week > div:nth-child(3) .mark { animation-delay: 0.55s; }
+  .week > div:nth-child(5) .mark { animation-delay: 0.8s; }
+  .post { animation: riseLg 0.6s 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .tick { animation: pop 0.35s 1.8s cubic-bezier(0.2, 0.7, 0.2, 1.4) both; }
+}
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { transform: scale(0); } to { transform: none; } }
+@keyframes halo { 0%, 100% { transform: none; opacity: 1; } 50% { transform: scale(1.6); opacity: 0.35; } }
+@keyframes haloWide { 0%, 100% { transform: none; opacity: 1; } 50% { transform: scale(1.7); opacity: 0.35; } }
+@keyframes flow { 0% { stroke-dashoffset: 1; opacity: 0; } 10%, 90% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes typeDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes typeAcross { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spinIn { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes riseSm { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes riseLg { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-5px); } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-40px); } 60% { opacity: 1; transform: translateY(0); } 80% { transform: translateY(-6px); } 100% { transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-16px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0%, 100% { transform: none; } 50% { transform: translateX(3px); } }
+@keyframes press { 0%, 70%, 86%, 100% { transform: none; } 78% { transform: scale(0.94); } }
+@keyframes cursor {
+  0% { opacity: 0; transform: translate(22px, 18px); } 25% { opacity: 1; } 68% { transform: none; }
+  78% { transform: scale(0.85); } 86% { transform: none; } 94% { opacity: 1; } 100% { opacity: 0; transform: none; }
+}
+@keyframes bar { from { transform: scaleX(0); } to { transform: none; } }
