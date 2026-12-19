@@ -17,7 +17,6 @@ const LEGAL = [
 
 const PROFILES = [
   { label: 'LinkedIn', href: SITE.linkedin },
-  { label: 'Behance', href: SITE.behance },
 ];
 
 export default function SiteFooter() {

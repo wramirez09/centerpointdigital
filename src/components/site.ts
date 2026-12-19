@@ -8,5 +8,4 @@ export const SITE = {
   city: 'Chicago',
   region: 'IL',
   linkedin: 'https://www.linkedin.com/company/center-point-digital-consultants/',
-  behance: 'https://www.behance.net/wramirez09',
 } as const;
