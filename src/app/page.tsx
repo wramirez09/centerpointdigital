@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell/SiteShell';
 import AgencyLogos from '@/components/AgencyLogos/AgencyLogos';
 import ContactForm from '@/components/ContactForm/ContactForm';
+import GlowGrid from '@/components/GlowGrid/GlowGrid';
 import ParallaxCard from '@/components/ParallaxCard/ParallaxCard';
 import { Arrow, Check, Clock, QuoteMark } from '@/components/Icons/Icons';
 import TypedTail from '@/components/TypedTail/TypedTail';
@@ -236,7 +237,7 @@ export default function HomePage() {
               Every service is built around one goal: shipping work that drives real growth.
             </p>
           </div>
-          <div className="cp-bento">
+          <GlowGrid className="cp-bento">
             <Link href={`/services/${ai.slug}`} className={`cp-s-ai cp-lift cp-zoom cp-arrow cp-reveal cp-on-dark ${s.aiTile}`}>
               <p className="cp-eyebrow cp-eyebrow-dark">{ai.name}</p>
               <h3 className="cp-h3-xl">Custom LLM apps and retrieval pipelines, built for production.</h3>
@@ -269,7 +270,7 @@ export default function HomePage() {
               </div>
               <a href="#consult" className="cp-btn cp-lift cp-arrow">Book a free call <Arrow /></a>
             </div>
-          </div>
+          </GlowGrid>
         </div>
       </section>
 
