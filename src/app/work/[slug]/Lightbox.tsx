@@ -1,8 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
+import YarLightbox, { type RenderSlideProps, type Slide } from 'yet-another-react-lightbox';
+import Captions from 'yet-another-react-lightbox/plugins/captions';
+import Counter from 'yet-another-react-lightbox/plugins/counter';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import 'yet-another-react-lightbox/styles.css';
+import 'yet-another-react-lightbox/plugins/captions.css';
+import 'yet-another-react-lightbox/plugins/counter.css';
 import styles from './centerpointProject.module.css';
 
 export interface LightboxItem {
@@ -12,76 +18,92 @@ export interface LightboxItem {
   fullPage?: { width: number; height: number }
 }
 
-/** Open/close/step state for a lightbox over `items`. */
-export function useLightbox(items: LightboxItem[]) {
-  const [index, setIndex] = useState<number | null>(null);
-  const close = useCallback(() => setIndex(null), []);
-  const step = useCallback(
-    (d: number) => setIndex((i) => (i === null ? i : (i + d + items.length) % items.length)),
-    [items.length],
-  );
-  return { index, open: setIndex, close, step };
+// A full-page capture is its own slide type: it scrolls instead of shrinking to fit.
+declare module 'yet-another-react-lightbox' {
+  interface SlidePage extends GenericSlide {
+    type: 'page'
+    src: string
+    alt: string
+    width: number
+    height: number
+  }
+  interface SlideTypes {
+    page: SlidePage
+  }
 }
 
-export default function Lightbox({ items, index, onClose, onStep }: {
+/** Open/close state for a lightbox: `index` is the open slide, or null when it's closed. */
+export function useLightbox() {
+  const [index, setIndex] = useState<number | null>(null);
+  const close = useCallback(() => setIndex(null), []);
+  return { index, open: setIndex, close };
+}
+
+// Vertical scrolling stays native (touch-action pan-y on the scroller), so a page scrolls by wheel,
+// touch or keyboard while a sideways swipe still moves to the next slide.
+function renderSlide({ slide, rect }: RenderSlideProps) {
+  if (slide.type !== 'page') return undefined;   // images use the library's own slide, with zoom
+  return (
+    <div key={slide.src} className={styles.lbPage} tabIndex={0} aria-label={`${slide.alt}, full page`}
+      style={{ width: Math.min(rect.width, 1280), height: rect.height }}>
+      <Image src={slide.src} alt={slide.alt} width={slide.width} height={slide.height}
+        sizes="(max-width: 1280px) 100vw, 1280px" style={{ width: '100%', height: 'auto', display: 'block' }} />
+    </div>
+  );
+}
+
+const NONE = () => null;
+
+/**
+ * The site's lightbox: yet-another-react-lightbox, with swipe, pinch and wheel zoom on images,
+ * a counter and the item's label as its caption. It keeps focus inside while open and hands it
+ * back to whatever opened it on close.
+ */
+export default function Lightbox({ items, index, onClose, onIndex }: {
   items: LightboxItem[];
   index: number | null;
   onClose: () => void;
-  onStep: (d: number) => void;
+  onIndex: (i: number) => void;
 }) {
+  // Zoom needs each image's size, which the items don't carry: read it once the lightbox opens.
+  const isOpen = index !== null;
+  const [sizes, setSizes] = useState<Record<string, { width: number; height: number }>>({});
   useEffect(() => {
-    if (index === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowRight') onStep(1);
-      else if (e.key === 'ArrowLeft') onStep(-1);
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [index, onClose, onStep]);
+    if (!isOpen) return;
+    let live = true;
+    for (const it of items) {
+      if (it.fullPage) continue;
+      const img = new window.Image();
+      img.onload = () => {
+        if (!live || !img.naturalWidth) return;
+        setSizes((d) => (d[it.src] ? d : { ...d, [it.src]: { width: img.naturalWidth, height: img.naturalHeight } }));
+      };
+      img.src = it.src;
+    }
+    return () => { live = false; };
+  }, [isOpen, items]);
 
-  const current = index === null ? null : items[index];
-  if (!current || typeof document === 'undefined') return null;
+  const slides = useMemo<Slide[]>(() => items.map((it) => (it.fullPage
+    ? { type: 'page', src: it.src, alt: it.label, width: it.fullPage.width, height: it.fullPage.height, description: it.label }
+    : { src: it.src, alt: it.label, description: it.label, ...sizes[it.src] })), [items, sizes]);
+  const single = items.length < 2;
 
-  // Rendered at the page root (SiteShell's #top), outside <main>. A transform on any ancestor (the
-  // page entry animation, scroll reveals, parallax) pins a position: fixed layer to that ancestor
-  // instead of the window, which left the image far down the page, out of view.
-  return createPortal(
-    <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={current.label} onClick={onClose}>
-      <button type="button" className={styles.lightboxClose} onClick={onClose} aria-label="Close" autoFocus>×</button>
-      {items.length > 1 && (
-        <>
-          <button type="button" className={`${styles.lightboxNav} ${styles.lightboxPrev}`}
-            onClick={(e) => { e.stopPropagation(); onStep(-1); }} aria-label="Previous image">‹</button>
-          <button type="button" className={`${styles.lightboxNav} ${styles.lightboxNext}`}
-            onClick={(e) => { e.stopPropagation(); onStep(1); }} aria-label="Next image">›</button>
-        </>
-      )}
-      <figure className={styles.lightboxFigure} onClick={(e) => e.stopPropagation()}>
-        {current.fullPage
-          ? (
-            // Keyed so each page opens scrolled to its top.
-            <div key={current.src} className={styles.lightboxScroll} tabIndex={0}>
-              <Image src={current.src} alt={current.label} width={current.fullPage.width} height={current.fullPage.height}
-                sizes="(max-width: 1280px) 100vw, 1280px" style={{ width: '100%', height: 'auto', display: 'block' }} priority />
-            </div>
-          )
-          : (
-            <div className={styles.lightboxImg}>
-              <Image src={current.src} alt={current.label} fill sizes="100vw" style={{ objectFit: 'contain' }} priority />
-            </div>
-          )}
-        <figcaption className={styles.lightboxCaption}>
-          {current.label}
-          {items.length > 1 && <span>{index! + 1} / {items.length}</span>}
-        </figcaption>
-      </figure>
-    </div>,
-    document.getElementById('top') ?? document.body,
+  return (
+    <YarLightbox
+      className={styles.lb}
+      open={isOpen}
+      index={index ?? 0}
+      close={onClose}
+      slides={slides}
+      on={{ view: ({ index: i }) => onIndex(i) }}
+      plugins={[Captions, Counter, Zoom]}
+      captions={{ showToggle: false, descriptionMaxLines: 2 }}
+      counter={{ separator: ' / ' }}
+      zoom={{ maxZoomPixelRatio: 2, maxZoom: (slide) => (slide.type === 'page' ? 1 : undefined) }}
+      controller={{ closeOnBackdropClick: true }}
+      carousel={{ finite: single }}
+      labels={{ Previous: 'Previous image', Next: 'Next image', Lightbox: 'Image viewer' }}
+      render={{ slide: renderSlide, ...(single ? { buttonPrev: NONE, buttonNext: NONE } : {}) }}
+    />
   );
 }

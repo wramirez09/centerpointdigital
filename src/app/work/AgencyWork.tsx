@@ -15,7 +15,7 @@ const itemsFor = (w: Work): LightboxItem[] => [
 /** Masonry wall of earlier agency work; each tile opens that project's images in the lightbox. */
 export default function AgencyWork() {
   const [items, setItems] = useState<LightboxItem[]>([]);
-  const { index, open, close, step } = useLightbox(items);
+  const { index, open, close } = useLightbox();
 
   return (
     <>
@@ -32,7 +32,7 @@ export default function AgencyWork() {
           </button>
         ))}
       </div>
-      <Lightbox items={items} index={index} onClose={close} onStep={step} />
+      <Lightbox items={items} index={index} onClose={close} onIndex={open} />
     </>
   );
 }

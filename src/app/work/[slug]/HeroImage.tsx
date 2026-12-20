@@ -27,7 +27,7 @@ export default function HeroImage({ src, alt, gallery, pages, highlights }: {
     ? pages!.map((p) => ({ src: p.src, label: `${p.label} — full page`, fullPage: { width: p.width, height: p.height } }))
     : at >= 0 ? fromGallery : [{ src, label: alt }];
   const items = highlights?.length ? [...base, ...highlightItems(highlights)] : base;
-  const lb = useLightbox(items);
+  const lb = useLightbox();
 
   return (
     <>
@@ -35,7 +35,7 @@ export default function HeroImage({ src, alt, gallery, pages, highlights }: {
         aria-label={`View full screenshot: ${alt}`}>
         <Image src={src} alt={alt} fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'top center' }} />
       </button>
-      <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
+      <Lightbox items={items} index={lb.index} onClose={lb.close} onIndex={lb.open} />
     </>
   );
 }

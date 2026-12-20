@@ -22,7 +22,7 @@ export function highlightItems(highlights: Highlight[]): LightboxItem[] {
  */
 export default function Highlights({ highlights }: { highlights: Highlight[] }) {
   const items = highlightItems(highlights);
-  const lb = useLightbox(items);
+  const lb = useLightbox();
 
   return (
     <>
@@ -56,7 +56,7 @@ export default function Highlights({ highlights }: { highlights: Highlight[] }) 
           </article>
         ))}
       </div>
-      <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
+      <Lightbox items={items} index={lb.index} onClose={lb.close} onIndex={lb.open} />
     </>
   );
 }

@@ -42,7 +42,7 @@ function Thumb({ img, aspect, sizes, onOpen }: { img: GalleryItem; aspect: strin
 /** Two-up grid of screens. Wide screens take the full row, as does a last odd one. */
 export default function ProjectGallery({ gallery }: { gallery: GalleryItem[] }) {
   const items = viewableItems(gallery);
-  const lb = useLightbox(items);
+  const lb = useLightbox();
   const standard = gallery.filter((g) => g.size !== 'wide');
   const lastStandard = standard[standard.length - 1];
 
@@ -61,7 +61,7 @@ export default function ProjectGallery({ gallery }: { gallery: GalleryItem[] }) 
           );
         })}
       </div>
-      <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
+      <Lightbox items={items} index={lb.index} onClose={lb.close} onIndex={lb.open} />
     </>
   );
 }

@@ -15,7 +15,7 @@ export default function BeforeAfter({ comparisons }: { comparisons: Comparison[]
     { src: c.before.src, label: `Before · ${c.label}`, fullPage: c.before },
     { src: c.after.src, label: `After · ${c.label}`, fullPage: c.after },
   ]);
-  const lb = useLightbox(items);
+  const lb = useLightbox();
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function BeforeAfter({ comparisons }: { comparisons: Comparison[]
           </div>
         </div>
       ))}
-      <Lightbox items={items} index={lb.index} onClose={lb.close} onStep={lb.step} />
+      <Lightbox items={items} index={lb.index} onClose={lb.close} onIndex={lb.open} />
     </>
   );
 }
