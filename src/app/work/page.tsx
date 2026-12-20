@@ -3,7 +3,6 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell/SiteShell';
 import ProjectCard from '@/components/ProjectCard/ProjectCard';
 import CtaBand from '@/components/CtaBand/CtaBand';
-import StatNum, { cap } from '@/components/StatNum/StatNum';
 import { Arrow } from '@/components/Icons/Icons';
 import { pageMeta } from '@/components/seo';
 import AgencyWork from './AgencyWork';
@@ -16,17 +15,20 @@ export const metadata = pageMeta({
   path: '/work',
 });
 
+function FeaturedShot() {
+  return (
+    <Image src={(featured.workImgSrc ?? featured.imgSrc)!} alt={`${featured.hoverName}: ${featured.imgLabel.toLowerCase()}`} fill priority
+      sizes="(max-width: 1200px) 100vw, 1160px" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+  );
+}
+
 export default function WorkPage() {
   // Cards on this page use full-screen grabs sized to the card where a project has one.
   const live = GRID_PROJECTS.filter((p) => !p.comingSoon).map((p) => ({ ...p, imgSrc: p.workImgSrc ?? p.imgSrc }));
   const soon = GRID_PROJECTS.filter((p) => p.comingSoon);
-  const results = featured.featuredResults ?? featured.results?.slice(0, 3) ?? [];
-  const link = featured.featuredLink;   // e.g. the live app, in place of the case study
-  const titleLines = (featured.featuredTitle ?? featured.name).split('\n').map((line, i) => (
-    <span key={line}>{i > 0 && <br />}{line}</span>
-  ));
-  const meta = ([['Client', featured.client], ['Year', featured.year], ['Timeline', featured.timeline]] as const)
-    .filter(([, v]) => v);
+  const link = featured.featuredLink;   // e.g. the live app
+  // "NoteDoctor.AI —\nPrior Auth Engine." → the second line in the gray tail.
+  const [titleLead, titleTail] = (featured.featuredTitle ?? featured.name).split('\n');
 
   return (
     <SiteShell>
@@ -45,30 +47,19 @@ export default function WorkPage() {
       <section aria-labelledby="featured-title" className={s.featured}>
         <div className="cp-container">
           <h2 id="featured-title" className="cp-eyebrow">Featured project</h2>
-          <article className={`cp-feature cp-card-link cp-zoom cp-arrow cp-reveal ${s.featuredCard}`}>
-            <div className={`cp-feature-media cp-par ${s.media}`} style={{ background: featured.imgBg }}>
-              <Image src={(featured.workImgSrc ?? featured.imgSrc)!} alt={`${featured.hoverName}: ${featured.imgLabel.toLowerCase()}`} fill priority
-                sizes="(max-width: 1000px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
-            </div>
-            <div className="cp-feature-body">
-              <span className="cp-tag">{featured.tag}</span>
-              <h3 className="cp-h3-card" style={{ marginTop: 20 }}>
-                {link
-                  ? <a href={link.href} target="_blank" rel="noopener" className="cp-stretch">
-                      {titleLines}<span className="cp-sr"> (opens in a new tab)</span>
-                    </a>
-                  : <Link href={`/work/${featured.slug}`} className="cp-stretch">{titleLines}</Link>}
-              </h3>
-              <p className="cp-p" style={{ marginTop: 16 }}>{featured.featuredDesc ?? featured.desc}</p>
-              <dl className={s.meta}>
-                {meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
-              <div className={s.results}>
-                {results.map((r) => (
-                  <div key={r.lbl}><b><StatNum num={r.num} /></b><span>{cap(r.lbl)}</span></div>
-                ))}
-              </div>
-              <span className={s.cardLink} aria-hidden="true">{link?.label ?? 'Read the case study'} <Arrow /></span>
+          {/* The screenshot fills the card and a panel with the title floats over its lower left; on scroll
+              the two drift against each other. The screenshot opens the app, the panel the case study. */}
+          <article className={`cp-lift cp-reveal ${s.feat}`}>
+            {link
+              ? <a href={link.href} target="_blank" rel="noopener" className={`cp-par ${s.featMedia}`} style={{ background: featured.imgBg }}
+                  aria-label={`${featured.name}: ${link.label.toLowerCase()} (opens in a new tab)`}>
+                  <FeaturedShot />
+                </a>
+              : <div className={`cp-par ${s.featMedia}`} style={{ background: featured.imgBg }}><FeaturedShot /></div>}
+            <div className={s.featPanel}>
+              <h3 className={s.featTitle}>{titleLead}{titleTail && <> <span className="cp-tail">{titleTail}</span></>}</h3>
+              <p>{featured.featuredDesc ?? featured.desc}</p>
+              <Link href={`/work/${featured.slug}`} className="cp-link cp-arrow">View project <Arrow /></Link>
             </div>
           </article>
         </div>

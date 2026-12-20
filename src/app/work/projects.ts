@@ -77,7 +77,7 @@ const PROJECTS: Project[] = [
     hoverName: 'Prior Auth Engine',
     tall: true,
     featuredTitle: 'NoteDoctor.AI —\nPrior Auth Engine.',
-    featuredDesc: 'A RAG-powered prior authorization readiness app, plus the developer platform around it: a public screening API with a playground and self-serve keys, and an MCP server that runs screenings inside Claude and ChatGPT.',
+    featuredDesc: 'AI prior authorization screening, with a public API and MCP server.',
     featuredResults: [
       { num: '8wk', lbl: 'concept to production' },
       { num: 'API', lbl: 'public REST API with scoped keys' },

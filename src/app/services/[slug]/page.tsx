@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ol className="cp-g4">
             {process.map((st) => (
               <li key={st.title} className="cp-card-paper cp-step cp-reveal">
-                <span className="cp-pill">{st.period}</span>
+                <span className="cp-period">{st.period}</span>
                 <h3 className="cp-h3">{st.title}</h3>
                 <p className="cp-p">{st.body}</p>
               </li>

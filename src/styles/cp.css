@@ -183,6 +183,11 @@ body:has(.cp-root) { background: var(--cp-paper); }
   white-space: nowrap;
 }
 .cp-pill-paper { background: var(--cp-paper); }
+/* A process step's time label ("Week 1"): plain underlined text, no pill. */
+.cp-period {
+  display: inline-block; font-size: 13px; line-height: 1.6; font-weight: 600; color: var(--cp-body);
+  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
 .cp-badge {
   display: inline-block; padding: 3px 10px; border-radius: 9999px; border: 1px solid var(--cp-line);
   background: var(--cp-surface); font-size: 12px; line-height: 1.6; font-weight: 700;

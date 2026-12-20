@@ -6,18 +6,34 @@
 .heroRow > p { flex: 0 1 420px; margin: 0; }
 
 .featured { padding: 0 24px 104px; }
-.featuredCard { margin-top: 20px; box-shadow: var(--cp-shadow); }
-.featuredCard .media { min-height: 480px; }
-.meta { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 16px 32px; }
-.meta dt {
-  font-size: 12px; line-height: 1.6; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-muted);
+/* Featured project: the screenshot fills the card and the title panel floats over its lower left.
+   The card and the panel's frame clip rather than hide, so neither is a scroll container and the
+   panel's view() timeline tracks the page. Below 1100px the panel sits under the screenshot. */
+.feat {
+  position: relative; margin-top: 20px; overflow: hidden; overflow: clip; background: var(--cp-surface);
+  border: 1px solid var(--cp-line); border-radius: 22px; box-shadow: var(--cp-shadow); color: var(--cp-ink);
 }
-.meta dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--cp-ink); }
-.results { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--cp-line); display: flex; flex-wrap: wrap; gap: 20px 24px; }
-.results > div { flex: 1 1 120px; }
-.results b { display: block; font-size: 36px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
-.results div > span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--cp-muted); }
-.cardLink { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 28px; font-size: 15px; font-weight: 600; }
+.featMedia { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.featPanel {
+  position: absolute; left: 32px; bottom: 64px; max-width: calc(100% - 64px); box-sizing: border-box;
+  padding: 16px 24px 6px; background: rgba(255, 255, 255, 0.97); border: 1px solid var(--cp-line); border-radius: 18px;
+  box-shadow: 0 24px 60px -28px rgba(20, 19, 18, 0.45);
+}
+.featTitle { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; }
+.featPanel p { margin: 4px 0 0; max-width: 440px; font-size: 15px; line-height: 1.55; color: var(--cp-body); }
+@media (max-width: 1100px) {
+  .featPanel {
+    position: static; max-width: none; border: 0; border-top: 1px solid var(--cp-line); border-radius: 0;
+    box-shadow: none; background: var(--cp-surface);
+  }
+}
+/* While the card crosses the screen the panel rises as the screenshot drifts down (cp-par). */
+@keyframes featPanel { from { translate: 0 28px; } to { translate: 0 -28px; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
+  @supports (animation-timeline: view()) {
+    .featPanel { animation: featPanel linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
 
 .divider { margin: 56px 0 24px; display: flex; align-items: center; gap: 16px; }
 .divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--cp-line); }
@@ -35,5 +51,3 @@
 .cap span:last-child { color: var(--cp-dark-faint); font-variant-numeric: tabular-nums; }
 .tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* Small units need the darker gray to keep 4.5:1 contrast. */
-.results b :global(.cp-unit) { color: var(--cp-muted); }

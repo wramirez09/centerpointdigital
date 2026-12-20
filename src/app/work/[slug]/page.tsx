@@ -184,7 +184,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ol className="cp-g4">
               {process.map((st) => (
                 <li key={st.title} className={`cp-step cp-reveal ${challenge ? 'cp-card' : 'cp-card-paper'}`}>
-                  <span className={`cp-pill${challenge ? ' cp-pill-paper' : ''}`}>{st.period}</span>
+                  <span className="cp-period">{st.period}</span>
                   <h3 className="cp-h3">{st.title}</h3>
                   <p className="cp-p">{st.body}</p>
                 </li>
