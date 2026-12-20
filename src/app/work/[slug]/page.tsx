@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand/CtaBand';
 import StatNum, { cap } from '@/components/StatNum/StatNum';
 import { Arrow, QuoteMark } from '@/components/Icons/Icons';
 import { pageMeta } from '@/components/seo';
+import { SITE } from '@/components/site';
 import PROJECTS from '../projects';
 import ProjectGallery from './ProjectGallery';
 import HeroImage from './HeroImage';
@@ -120,6 +121,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       )}
 
       <TwoCol id="ov-title" label="Overview" sidebar={overview.sidebar} heading={overview.heading} body={overview.body} />
+
+      {/* ── EARLY CTA: most visitors read one or two pages, so don't make them reach the bottom ── */}
+      <section aria-labelledby="early-cta-title" className={styles.earlyCta}>
+        <div className={`cp-container ${styles.earlyCtaInner}`}>
+          <div>
+            <h2 id="early-cta-title" className={styles.earlyCtaTitle}>Want something like this?</h2>
+            <p className={styles.earlyCtaText}>Tell us what you’re building. We reply within one business day.</p>
+          </div>
+          <div className={styles.earlyCtaActions}>
+            <Link href="/contact" className="cp-btn cp-lift cp-arrow">Start a project <Arrow /></Link>
+            <a href={SITE.tel} className="cp-underline">or call {SITE.phone}</a>
+          </div>
+        </div>
+      </section>
 
       {/* ── HIGHLIGHTS ── */}
       {highlights && highlights.items.length > 0 && (
