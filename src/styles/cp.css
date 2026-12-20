@@ -262,6 +262,12 @@ body:has(.cp-root) { background: var(--cp-paper); }
   gap: 12px; font-size: 14px; line-height: 1.6; color: var(--cp-muted);
 }
 .cp-pcard-cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--cp-ink); }
+.cp-pcard-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+/* Above the card's stretched link, so it opens the live site rather than the case study. */
+.cp-pcard-live {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0;
+  font-weight: 600; color: var(--cp-ink); text-decoration: underline; text-underline-offset: 3px;
+}
 
 /* Feature card: image beside copy (featured project, next project). */
 .cp-feature {

@@ -38,6 +38,7 @@ export interface Project {
   featuredDesc?:  string
   featuredResults?: ProjectResult[]
   featuredLink?:  { href: string; label: string }  // Work page featured card: links here (new tab) instead of the case study
+  liveUrl?:       string   // the site in production, or its deployment; project cards link to it (new tab)
   // detail page
   title:          string[]
   client:         string
@@ -189,6 +190,7 @@ const PROJECTS: Project[] = [
 
   {
     slug: 'notedoctor-ai',
+    liveUrl: 'https://notedoctor.ai',
     featured: false,
     category: 'web',
     tag: 'Web Design & Development',
@@ -271,6 +273,7 @@ const PROJECTS: Project[] = [
 
   {
     slug: 'one-stop',
+    liveUrl: 'https://rb-construction-main.pages.dev',
     featured: false,
     category: 'web',
     tag: 'Web Design & Development',
@@ -341,6 +344,7 @@ const PROJECTS: Project[] = [
 
   {
     slug: 'spotless-carwash',
+    liveUrl: 'https://spotlessautowash.com',
     featured: false,
     category: 'web',
     tag: 'Web Design & Development',
@@ -484,6 +488,7 @@ const PROJECTS: Project[] = [
 
   {
     slug: 'sterling-foster',
+    liveUrl: 'https://sterling-foster-lls.pages.dev',
     featured: false,
     category: 'web',
     tag: 'Web Design & Development',

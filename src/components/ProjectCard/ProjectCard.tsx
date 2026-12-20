@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Project } from '@/app/work/projects';
-import { Arrow } from '@/components/Icons/Icons';
+import { Arrow, External } from '@/components/Icons/Icons';
 
 /**
  * Card for one project. The heading's link is stretched over the whole card, so the card is
- * clickable but its accessible name is just the project name.
+ * clickable but its accessible name is just the project name. A live site, if there is one, gets
+ * its own link, which sits above the stretched one.
  */
 export default function ProjectCard({
   project: p, className = 'cp-w-6', aspect = '16 / 10', showLists = true, useWide = false,
@@ -57,7 +58,14 @@ export default function ProjectCard({
         )}
         <div className="cp-pcard-foot">
           <span>{p.year}</span>
-          <span className="cp-pcard-cta" aria-hidden="true">View project <Arrow /></span>
+          <span className="cp-pcard-links">
+            {p.liveUrl && (
+              <a href={p.liveUrl} target="_blank" rel="noopener" className="cp-pcard-live">
+                Visit site<span className="cp-sr">: {p.name} (opens in a new tab)</span> <External />
+              </a>
+            )}
+            <span className="cp-pcard-cta" aria-hidden="true">View project <Arrow /></span>
+          </span>
         </div>
       </div>
     </article>
