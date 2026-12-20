@@ -411,6 +411,7 @@ const PROJECTS: Project[] = [
 
   {
     slug: 'runaway-cow',
+    liveUrl: 'https://runaway-cow.pages.dev',
     featured: false,
     category: 'web',
     tag: 'Case Study · Web Redesign',
