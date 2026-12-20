@@ -418,7 +418,7 @@ export default function HomePage() {
       {/* ── FOR AGENCIES ── */}
       <section id="agencies" aria-labelledby="agencies-title" className="cp-section cp-band">
         <div className={`cp-container ${s.agencies}`}>
-          <div className="cp-reveal">
+          <div>
             <p className="cp-eyebrow">For agencies</p>
             <h2 id="agencies-title" className="cp-h2">Your clients want AI. <span className="cp-tail">We build it under your name.</span></h2>
             <p className="cp-text">

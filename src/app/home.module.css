@@ -163,10 +163,17 @@
 .steps :global(.cp-p) { font-size: 17px; }
 
 /* ── agencies ── */
-.agencies { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 80px; }
+/* Side by side, the offers sit left of the pitch; the pitch still comes first in the page, and on top
+   when the two stack. */
+.agencies { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: 48px 80px; }
 .agencies > div { flex: 1 1 440px; }
 .offers { flex: 1 1 480px; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--cp-line); }
-.offers li { display: flex; gap: 20px; padding: 28px 0; border-top: 1px solid var(--cp-line); }
+/* Hover: the same warm fill as the steps above. */
+.offers li {
+  display: flex; gap: 20px; padding: 28px 20px; border-top: 1px solid var(--cp-line);
+  transition: background-color 0.4s var(--cp-ease);
+}
+.offers li:hover { background: #f0eee9; }
 .offers li > span { flex: 0 0 28px; line-height: 26px; }
 
 /* ── consult ── */
