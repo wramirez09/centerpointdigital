@@ -100,7 +100,11 @@
 .featuredStats > div { flex: 1 1 140px; }
 .featuredStats b { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
 .featuredStats div > span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--cp-muted); }
-.archive { display: flex; flex-direction: column; padding: 36px; border-radius: 18px; background: var(--cp-ink); color: #fff; }
+.archive {
+  display: flex; flex-direction: column; padding: 36px; border-radius: 18px; background: var(--cp-ink); color: #fff;
+  text-decoration: none;
+}
+a.archive:focus-visible { border-radius: 18px; }
 .archiveList {
   margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; column-gap: 32px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -115,8 +119,15 @@
   position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08); background: #22211f;
 }
-/* The card is dark, so the stretched link's focus ring is light. */
-.archive .archiveLink:focus-visible::after { outline-color: #fff; }
+/* Hover: pointing at a thumbnail dims the others; with motion allowed it also zooms in. */
+@media (hover: hover) {
+  .archiveThumbs:hover .archiveThumb img { opacity: 0.55; }
+  .archiveThumbs .archiveThumb:hover img { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archiveThumbs .archiveThumb img { transition: transform 0.6s var(--cp-ease), opacity 0.3s ease; }
+  @media (hover: hover) { .archiveThumbs .archiveThumb:hover img { transform: scale(1.08); } }
+}
 .more { padding: 28px 32px; }
 .moreHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
 .moreHead :global(.cp-link) { min-height: 0; }
@@ -183,7 +194,7 @@
 .perks { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .perks li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--cp-paper); }
 .perks li > span:first-child {
-  flex: 0 0 18px; width: 18px; height: 18px; border-radius: 5px; background: var(--cp-signal-bright);
+  flex: 0 0 18px; width: 18px; height: 18px; border-radius: 5px; background: var(--cp-muted);
   display: flex; align-items: center; justify-content: center; color: #fff;
 }
 .callNow { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); }

@@ -316,7 +316,8 @@ export default function HomePage() {
             </article>
             {WORK.map((w) => <ParallaxCard key={w.slug} p={project(w.slug)} span={w.span} idPrefix="work"
               sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 680px" />)}
-            <div className={`cp-w-7 cp-card-link cp-lift cp-zoom cp-arrow cp-reveal ${s.archive}`}>
+            {/* The whole card is the link, named by its call to action, so the thumbnails can take a hover. */}
+            <Link href="/for-agencies" className={`cp-w-7 cp-lift cp-zoom cp-arrow cp-reveal ${s.archive}`} aria-labelledby="archive-cta">
               <h3 className="cp-h3-xl">Earlier work for agencies and their clients.</h3>
               <p className="cp-p" style={{ marginTop: 12, color: 'var(--cp-dark-body)' }}>Microsites, prototypes and campaign builds, from 2015 to 2018.</p>
               <div className={s.archiveThumbs}>
@@ -330,11 +331,10 @@ export default function HomePage() {
               <ul className={s.archiveList}>
                 {ARCHIVE.map(([name, year]) => <li key={name}><span>{name}</span><span>{year}</span></li>)}
               </ul>
-              {/* The whole card opens the agency page: the link stretches over it. */}
-              <Link href="/for-agencies" className={`cp-stretch cp-link cp-link-light ${s.archiveLink}`} style={{ marginTop: 'auto', paddingTop: 24 }}>
+              <span id="archive-cta" className="cp-link cp-link-light" style={{ marginTop: 'auto', paddingTop: 24 }}>
                 Work with us as an agency <Arrow />
-              </Link>
-            </div>
+              </span>
+            </Link>
             <div className={`cp-w-12 cp-card cp-reveal ${s.more}`}>
               <div className={s.moreHead}>
                 <p className="cp-eyebrow">More projects</p>
